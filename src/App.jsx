@@ -67,7 +67,7 @@ const PAGE_METADATA = {
   },
   '/doctor': {
     title: 'Dr. Akash – Consultant Laparoscopic Surgeon | Gastro Clinic 27',
-    description: 'Consult Dr. Akash, MBBS, MS, DNB, FMAS, FIAGES, specialist gastro and laparoscopic surgeon at Gastro Clinic 27 across 5 clinics in Shahjahanpur region.',
+    description: 'Consult Dr. Akash, MBBS, MS, DNB, FMAS, FIAGES, FALS, specialist gastro and laparoscopic surgeon at Gastro Clinic 27 across 5 clinics in Shahjahanpur region.',
   },
   '/clinics': {
     title: 'Our Clinics & OPD Schedule | Gastro Clinic 27',

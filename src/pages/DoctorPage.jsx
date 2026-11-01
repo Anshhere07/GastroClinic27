@@ -49,6 +49,12 @@ const qualifications = [
     desc: 'Prestigious fellowship recognition for proficiency in endo-laparoscopic surgical methodologies.',
   },
   {
+    code: 'FALS',
+    title: 'Fellowship in Advanced Laparoscopic Surgery',
+    institution: 'Indian Association of Gastrointestinal Endo Surgeons (IAGES)',
+    desc: 'Specialized advanced fellowship certification in complex minimal access and laparoscopic abdominal interventions.',
+  },
+  {
     code: 'NMC',
     title: 'National Medical Commission Registration',
     institution: 'Registered Medical Practitioner',
@@ -127,7 +133,7 @@ export default function DoctorPage() {
 
             {/* Verified Credentials Summary */}
             <p className="text-white/80 text-sm sm:text-base font-medium max-w-2xl mx-auto mb-8">
-              MBBS · MS (Surgery) · DNB · FMAS · FIAGES · Registered with National Medical Commission
+              MBBS · MS (Surgery) · DNB · FMAS · FIAGES · FALS · Registered with National Medical Commission
             </p>
 
             {/* Call to Actions */}
@@ -170,7 +176,7 @@ export default function DoctorPage() {
                 <div className="relative z-10 card overflow-hidden border-2 border-gray-100 dark:border-primary-900 shadow-xl">
                   <div className="aspect-[4/5] w-full overflow-hidden bg-gray-50 dark:bg-primary-900">
                     <img
-                      src={doctorInfo.photo}
+                      src="/images/dr-akash.webp"
                       alt="Dr. Akash - Consultant Gastroenterologist and Laparoscopic Surgeon at Gastro Clinic 27"
                       className="w-full h-full object-cover object-top"
                       width="400"
@@ -196,7 +202,7 @@ export default function DoctorPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Award className="w-4 h-4 text-accent-500 shrink-0" />
-                        <span>Fellowship in Minimal Access Surgery (FMAS)</span>
+                        <span>Fellowships: FMAS · FIAGES · FALS</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-accent-500 shrink-0" />
@@ -236,7 +242,7 @@ export default function DoctorPage() {
                   Bringing Advanced Laparoscopy & Digestive Care to Shahjahanpur
                 </h2>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base mb-4">
-                  Dr. Akash is a seasoned general and minimal access gastrointestinal surgeon practicing at Gastro Clinic 27. With extensive surgical training and post-graduate qualifications including MS, DNB, FMAS, and FIAGES, Dr. Akash provides modern, evidence-based surgical and medical treatments for acute and chronic digestive conditions.
+                  Dr. Akash is a seasoned general and minimal access gastrointestinal surgeon practicing at Gastro Clinic 27. With extensive surgical training and post-graduate qualifications including MS, DNB, FMAS, FIAGES, and FALS, Dr. Akash provides modern, evidence-based surgical and medical treatments for acute and chronic digestive conditions.
                 </p>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base">
                   Prior to expanding specialist gastro services locally, patients across Shahjahanpur district had to travel extensive distances to major urban centers for laparoscopic procedures and specialized digestive healthcare. Dr. Akash and the surgical team at Gastro Clinic 27 established a dedicated five-clinic network to deliver these advanced clinical services close to home at honest, affordable rates.

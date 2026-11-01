@@ -846,7 +846,7 @@ export default function HomePage() {
 
               {/* Credentials row */}
               <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-5">
-                {['MBBS', 'MS', 'DNB', 'FMAS', 'FIAGES', 'NMC Registered'].map(c => (
+                {['MBBS', 'MS', 'DNB', 'FMAS', 'FIAGES', 'FALS', 'NMC Registered'].map(c => (
                   <span key={c} className="inline-flex items-center gap-1 bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-primary-100 dark:border-primary-900">
                     <BadgeCheck className="w-3.5 h-3.5" /> {c}
                   </span>

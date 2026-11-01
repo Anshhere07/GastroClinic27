@@ -3,7 +3,7 @@ export const doctorInfo = {
   // Clinic identity (Dr. Vayu is the brand mascot/ambassador, not an individual profile)
   name: "Gastro Clinic 27",
   mascot: "Dr. Vayu",
-  title: "MBBS, MS, DNB, FMAS, FIAGES",   // credentials held by clinic-associated doctors
+  title: "MBBS, MS, DNB, FMAS, FIAGES, FALS",   // credentials held by clinic-associated doctors
   specialization: "Gastroenterology & Laparoscopic Surgery",
   experience: 7,                            // years of clinic service (est. 2019)
   established: "2019",
@@ -88,6 +88,7 @@ export const clinicCredentials = [
   "All associated doctors are registered with the National Medical Commission (NMC)",
   "Our surgeons hold FMAS – Fellowship in Minimal Access Surgery",
   "FIAGES – Fellow of the Indian Association of Gastrointestinal Endo Surgeons",
+  "FALS – Fellowship in Advanced Laparoscopic Surgery (IAGES)",
   "DNB – National Board of Examinations, India",
   "MS (Surgery) – Prestigious Government Medical Colleges",
   "Advanced Laparoscopic & Therapeutic Endoscopy trained specialists",
