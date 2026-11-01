@@ -8,6 +8,7 @@ import { doctorInfo } from '../data';
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
+  { name: 'Doctor', path: '/doctor' },
   { name: 'Clinics', path: '/clinics' },
   { name: 'Services', path: '/services' },
   { name: 'Testimonials', path: '/testimonials' },
@@ -57,9 +58,13 @@ export default function Navbar() {
             <Link to="/" className="flex items-center gap-3 group">
               <div className="relative w-16 h-16 lg:w-20 lg:h-20 group-hover:scale-105 transition-transform">
   <img
-    src="/images/logo.png"
+    src="/images/logo.webp"
     alt="Gastro Clinic 27"
     className="w-full h-full object-contain"
+    width="80"
+    height="80"
+    fetchPriority="high"
+    decoding="async"
   />
 </div>
 
@@ -77,7 +82,7 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     location.pathname === link.path
                       ? 'bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-400'
                       : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800'
@@ -115,14 +120,14 @@ export default function Navbar() {
             <div className="flex lg:hidden items-center gap-2">
               <button
                 onClick={() => setIsDark(!isDark)}
-                className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
+                className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center transition-all"
                 aria-label="Toggle dark mode"
               >
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
+                className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center transition-all"
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isOpen}
               >

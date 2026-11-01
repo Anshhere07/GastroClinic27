@@ -12,11 +12,10 @@ const fadeUp = {
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6 } }),
 };
 const clinicImages = [
-  { src: '/images/logo.png', label: 'Shahjahanpur Clinic' },
-  { src: '/images/clinic_img2.jpg', label: 'Tilhar Clinic' },
-  { src: '/images/clinic_img1.jpg', label: 'Nigohi Clinic' },
-  { src: '/images/clinic_img4.jpg', label: 'Shahabad Clinic' },
- 
+  { src: '/images/logo.webp', label: 'Shahjahanpur Clinic', width: 938, height: 947 },
+  { src: '/images/clinic_img2.webp', label: 'Tilhar Clinic', width: 1600, height: 900 },
+  { src: '/images/clinic_img1.webp', label: 'Nigohi Clinic', width: 1467, height: 951 },
+  { src: '/images/clinic_img4.webp', label: 'Shahabad Clinic', width: 978, height: 1600 },
 ];
 
 const whyUs = [
@@ -57,7 +56,23 @@ const whyUs = [
     color: 'bg-green-100 dark:bg-green-950/40 text-green-600',
   },
 ];
-  export default function AboutPage() {
+const SPECIALTY_LINK_MAP = {
+  'Laparoscopic Surgery': '/services#laparoscopic-surgery',
+  'GI Endoscopy & Colonoscopy (Coming Soon)': '/services#endoscopy',
+  'Gallbladder Stone Treatment': '/services#gallbladder-stone',
+  'Hernia & Appendix Surgery': '/services#hernia-surgery',
+  'Piles, Fissure & Fistula': '/services#piles-and-fissure',
+  'Liver & Pancreas Disorders': '/services#liver-and-pancreas',
+  'IBS & Colitis Management': '/services#ibs-and-colitis',
+  'Digestive Issues': '/services',
+  'Gastrointestinal Ailments': '/services',
+  'Robotic Surgery (Coming Soon)': '/services',
+  'Bariatric Procedures (Coming Soon)': '/services',
+  'Weight Management': '/services',
+  'Affordable Patient Care': '/about',
+};
+
+export default function AboutPage() {
   const [current, setCurrent] = useState(0);        
 
   useEffect(() => {
@@ -104,7 +119,7 @@ const whyUs = [
               <div className="card overflow-hidden lg:sticky lg:top-24">
                 <div className="bg-gradient-to-br from-[rgb(104,183,164)] to-primary-500 p-8 text-center">
                   <div className="w-20 h-20 mx-auto mb-4">
-  <img src="/images/logo.png" alt="Gastro Clinic 27" className="w-full h-full object-contain" loading="lazy" />
+  <img src="/images/logo.webp" alt="Gastro Clinic 27" className="w-full h-full object-contain" width="80" height="80" loading="lazy" decoding="async" />
 </div>
 
                   <h2 className="font-display text-xl font-bold text-white">Gastro Clinic 27</h2>
@@ -136,10 +151,14 @@ const whyUs = [
       
              <div className="relative rounded-2xl overflow-hidden mb-6 shadow-lg h-96 bg-white">
              <img
-             src={clinicImages[current].src}
-             alt={clinicImages[current].label}
-             className="w-full h-full object-contain transition-all duration-700"
-            />
+               src={clinicImages[current].src}
+               alt={clinicImages[current].label}
+               className="w-full h-full object-contain transition-all duration-700"
+               loading="lazy"
+               decoding="async"
+               width={clinicImages[current].width}
+               height={clinicImages[current].height}
+             />
            <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
            {clinicImages.map((_, i) => (
            <button
@@ -165,9 +184,13 @@ const whyUs = [
               <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-4">Areas of Expertise</h3>
               <div className="flex flex-wrap gap-3">
                 {doctorInfo.specialties.map((s) => (
-                  <span key={s} className="inline-flex items-center gap-2 bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 text-sm font-medium px-4 py-2 rounded-xl">
+                  <Link
+                    key={s}
+                    to={SPECIALTY_LINK_MAP[s] || '/services'}
+                    className="inline-flex items-center gap-2 bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/60 text-sm font-medium px-4 py-2 rounded-xl transition-colors"
+                  >
                     <CheckCircle className="w-3.5 h-3.5" /> {s}
-                  </span>
+                  </Link>
                 ))}
               </div>
             </motion.div>

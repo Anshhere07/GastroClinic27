@@ -15,9 +15,13 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-5">
               <div className="relative w-14 h-14">
   <img
-    src="/images/logo.png"
+    src="/images/logo.webp"
     alt="Gastro Clinic 27"
     className="w-full h-full object-contain"
+    width="56"
+    height="56"
+    loading="lazy"
+    decoding="async"
   />
 </div>
 
@@ -76,16 +80,18 @@ export default function Footer() {
             <h4 className="font-display font-semibold text-white text-base mb-5">Clinic Locations</h4>
             <ul className="space-y-3">
               {[
-                { name: 'Shahjahanpur', day: 'Mon – Sat', time: '2:00 – 6:00 PM' },
-                { name: 'Tilhar',       day: 'Every Thursday', time: '10:00 AM – 1:00 PM' },
-                { name: 'Nigohi',       day: 'Every Friday',   time: '10:00 AM – 1:00 PM' },
-                { name: 'Shahabad',     day: 'Every Tuesday',  time: '10:00 AM – 1:00 PM' },
-                { name: 'Powayan',      day: 'Every Sunday',   time: '2:00 – 6:00 PM' },
+                { name: 'Shahjahanpur', day: 'Mon – Sat', time: '2:00 – 6:00 PM', id: 'clinic-1' },
+                { name: 'Tilhar',       day: 'Every Thursday', time: '10:00 AM – 1:00 PM', id: 'clinic-4' },
+                { name: 'Nigohi',       day: 'Every Friday',   time: '10:00 AM – 1:00 PM', id: 'clinic-2' },
+                { name: 'Shahabad',     day: 'Every Tuesday',  time: '10:00 AM – 1:00 PM', id: 'clinic-3' },
+                { name: 'Powayan',      day: 'Every Sunday',   time: '2:00 – 6:00 PM', id: 'clinic-5' },
               ].map((c) => (
                 <li key={c.name} className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary-400 mt-2 shrink-0" />
                   <div>
-                    <p className="text-sm text-gray-300 font-medium">{c.name}</p>
+                    <Link to={`/clinics#${c.id}`} className="text-sm text-gray-300 font-medium hover:text-accent-400 transition-colors">
+                      {c.name}
+                    </Link>
                     <p className="text-xs text-gray-500">{c.day} · {c.time}</p>
                   </div>
                 </li>
@@ -98,21 +104,21 @@ export default function Footer() {
             <h4 className="font-display font-semibold text-white text-base mb-5">Services</h4>
             <ul className="space-y-3">
               {[
-                'GI Endoscopy (Coming Soon)',
-                'Laparoscopic Surgery',
-                'Gallbladder Stone',
-                'Piles & Fissure',
-                'IBS & Colitis',
-                'Liver & Pancreas',
-                'Hernia Surgery',
+                { name: 'GI Endoscopy (Coming Soon)', path: '/services#endoscopy' },
+                { name: 'Laparoscopic Surgery',       path: '/services#laparoscopic-surgery' },
+                { name: 'Gallbladder Stone',          path: '/services#gallbladder-stone' },
+                { name: 'Piles & Fissure',            path: '/services#piles-and-fissure' },
+                { name: 'IBS & Colitis',              path: '/services#ibs-and-colitis' },
+                { name: 'Liver & Pancreas',           path: '/services#liver-and-pancreas' },
+                { name: 'Hernia Surgery',             path: '/services#hernia-surgery' },
               ].map((service) => (
-                <li key={service}>
+                <li key={service.name}>
                   <Link
-                    to="/services"
+                    to={service.path}
                     className="text-sm text-gray-400 hover:text-accent-400 transition-colors flex items-center gap-2 group"
                   >
                     <span className="w-1 h-1 rounded-full bg-accent-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    {service}
+                    {service.name}
                   </Link>
                 </li>
               ))}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle, User, Phone, Clock, MapPin } from 'lucide-react';
 import { clinics, clinicTimeSlots } from '../data';
@@ -174,16 +174,18 @@ export default function AppointmentPage() {
                 </h3>
                 <div className="space-y-4">
                   {[
-                    { place: 'Shahjahanpur', time: 'Mon–Sat: 2:00 PM – 6:00 PM', note: 'Closed Sundays' },
-                    { place: 'Nigohi',       time: 'Every Friday: 10:00 AM – 1:00 PM' },
-                    { place: 'Shahabad',     time: 'Every Tuesday: 10:00 AM – 1:00 PM' },
-                    { place: 'Tilhar',       time: 'Every Thursday: 10:00 AM – 1:00 PM' },
-                    { place: 'Powayan',      time: 'Every Sunday: 2:00 PM – 6:00 PM' },
-                  ].map(({ place, time, note }) => (
+                    { place: 'Shahjahanpur', id: 'clinic-1', time: 'Mon–Sat: 2:00 PM – 6:00 PM', note: 'Closed Sundays' },
+                    { place: 'Nigohi',       id: 'clinic-2', time: 'Every Friday: 10:00 AM – 1:00 PM' },
+                    { place: 'Shahabad',     id: 'clinic-3', time: 'Every Tuesday: 10:00 AM – 1:00 PM' },
+                    { place: 'Tilhar',       id: 'clinic-4', time: 'Every Thursday: 10:00 AM – 1:00 PM' },
+                    { place: 'Powayan',      id: 'clinic-5', time: 'Every Sunday: 2:00 PM – 6:00 PM' },
+                  ].map(({ place, id, time, note }) => (
                     <div key={place} className="flex items-start gap-3">
                       <MapPin className="w-4 h-4 text-primary-500 mt-0.5 shrink-0" />
                       <div>
-                        <p className="font-semibold text-sm text-gray-800 dark:text-white">{place}</p>
+                        <Link to={`/clinics#${id}`} className="font-semibold text-sm text-gray-800 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                          {place}
+                        </Link>
                         <p className="text-xs text-gray-500 dark:text-gray-400">{time}</p>
                         {note && <p className="text-xs text-red-400">{note}</p>}
                       </div>
@@ -228,12 +230,12 @@ export default function AppointmentPage() {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Patient Name *</label>
-                  <input className="input-field" placeholder="Full name" value={form.name} onChange={e => handleChange('name', e.target.value)} />
+                  <input className="input-field" placeholder="Full name" autoComplete="name" value={form.name} onChange={e => handleChange('name', e.target.value)} />
                   {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Mobile Number *</label>
-                  <input className="input-field" placeholder="10-digit mobile" type="tel" maxLength={10} value={form.mobile} onChange={e => handleChange('mobile', e.target.value.replace(/\D/g, ''))} />
+                  <input className="input-field" placeholder="10-digit mobile" type="tel" inputMode="numeric" autoComplete="tel" maxLength={10} value={form.mobile} onChange={e => handleChange('mobile', e.target.value.replace(/\D/g, ''))} />
                   {errors.mobile && <p className="text-red-500 text-xs mt-1">{errors.mobile}</p>}
                 </div>
               </div>
@@ -242,7 +244,7 @@ export default function AppointmentPage() {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Age *</label>
-                  <input className="input-field" placeholder="Age in years" type="number" min={1} max={120} value={form.age} onChange={e => handleChange('age', e.target.value)} />
+                  <input className="input-field" placeholder="Age in years" type="number" inputMode="numeric" min={1} max={120} value={form.age} onChange={e => handleChange('age', e.target.value)} />
                   {errors.age && <p className="text-red-500 text-xs mt-1">{errors.age}</p>}
                 </div>
                 <div>
@@ -316,7 +318,7 @@ export default function AppointmentPage() {
               </button>
 
               <p className="text-center text-xs text-gray-400">
-                By booking, you agree to our privacy policy. Confirmation will be sent via SMS within 30 minutes.
+                By booking, you agree to our <Link to="/privacy" className="underline hover:text-primary-600 dark:hover:text-primary-400">privacy policy</Link>. Confirmation will be sent via SMS within 30 minutes.
               </p>
             </form>
           </motion.div>

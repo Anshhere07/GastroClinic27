@@ -13,6 +13,16 @@ const fadeUp = {
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6 } }),
 };
 
+const SERVICE_SLUGS = {
+  1: 'endoscopy',
+  2: 'laparoscopic-surgery',
+  3: 'gallbladder-stone',
+  4: 'piles-and-fissure',
+  5: 'ibs-and-colitis',
+  6: 'liver-and-pancreas',
+  7: 'hernia-surgery',
+};
+
 export default function ServicesPage() {
   return (
     <div>
@@ -40,12 +50,13 @@ export default function ServicesPage() {
               return (
                 <motion.div
                   key={service.id}
+                  id={SERVICE_SLUGS[service.id] || `service-${service.id}`}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
                   custom={i}
                   variants={fadeUp}
-                  className="card p-7 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
+                  className="card p-7 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group scroll-mt-24"
                 >
                   <div className={`w-14 h-14 rounded-2xl ${service.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
                     <Icon className="w-7 h-7" />
@@ -60,7 +71,11 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link to="/appointment#appointment-form" className="mt-6 flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400 group-hover:gap-3 transition-all">
+                  <Link
+                    to="/appointment#appointment-form"
+                    aria-label={`Book appointment for ${service.title}`}
+                    className="mt-6 flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400 group-hover:gap-3 transition-all"
+                  >
                     Book Now <ArrowRight className="w-4 h-4" />
                   </Link>
                 </motion.div>

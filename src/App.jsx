@@ -1,14 +1,13 @@
-import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate, Link, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
-import DrVayuGuide from './components/DrVayuGuide';
-import HomePage from './pages/HomePage';
-
-
+const DrVayuGuide      = lazy(() => import('./components/DrVayuGuide'));
+const HomePage         = lazy(() => import('./pages/HomePage'));
 const AboutPage        = lazy(() => import('./pages/AboutPage'));
+const DoctorPage       = lazy(() => import('./pages/DoctorPage'));
 const ClinicsPage      = lazy(() => import('./pages/ClinicsPage'));
 const ServicesPage     = lazy(() => import('./pages/ServicesPage'));
 const AppointmentPage  = lazy(() => import('./pages/AppointmentPage'));
@@ -35,7 +34,7 @@ function SplashScreen({ onDone }) {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="flex flex-col items-center gap-4"
       >
-        <img src="/images/logo.png" alt="Gastro Clinic 27" className="w-24 h-24 object-contain" />
+        <img src="/images/logo.webp" alt="Gastro Clinic 27" className="w-24 h-24 object-contain" width="96" height="96" decoding="async" />
         <div className="text-center">
           <p className="font-display font-bold text-primary-900 text-2xl tracking-tight">Gastro Clinic 27</p>
           <p className="text-accent-500 text-sm font-medium tracking-widest uppercase mt-1">Expert Digestive Care</p>
@@ -65,6 +64,10 @@ const PAGE_METADATA = {
   '/about': {
     title: 'About Us | Gastro Clinic 27',
     description: 'Learn about Gastro Clinic 27, founded in 2019 in Shahjahanpur. Our NMC-registered surgical team holds FMAS, FIAGES, and DNB qualifications for trusted digestive healthcare.',
+  },
+  '/doctor': {
+    title: 'Dr. Akash – Consultant Laparoscopic Surgeon | Gastro Clinic 27',
+    description: 'Consult Dr. Akash, MBBS, MS, DNB, FMAS, FIAGES, specialist gastro and laparoscopic surgeon at Gastro Clinic 27 across 5 clinics in Shahjahanpur region.',
   },
   '/clinics': {
     title: 'Our Clinics & OPD Schedule | Gastro Clinic 27',
@@ -100,6 +103,160 @@ const PAGE_METADATA = {
   },
 };
 
+const PAGE_SCHEMA_CONFIG = {
+  '/': {
+    type: 'WebPage',
+    name: 'Home',
+  },
+  '/about': {
+    type: 'AboutPage',
+    name: 'About Us',
+  },
+  '/doctor': {
+    type: 'MedicalWebPage',
+    name: 'Doctor Profile',
+  },
+  '/clinics': {
+    type: 'MedicalWebPage',
+    name: 'Our Clinics',
+  },
+  '/services': {
+    type: 'MedicalWebPage',
+    name: 'Specialist Services',
+    services: [
+      {
+        id: 'laparoscopic-surgery',
+        name: 'Laparoscopic Surgery',
+        description: 'Minimally invasive laparoscopic procedures for faster recovery, less pain, smaller scars, and shorter hospital stay.',
+      },
+      {
+        id: 'gallbladder-stone',
+        name: 'Gallbladder Stone Treatment',
+        description: 'Expert diagnosis and safe laparoscopic removal of gallbladder stones with minimal downtime and quick recovery.',
+      },
+      {
+        id: 'piles-and-fissure',
+        name: 'Piles & Fissure Treatment',
+        description: 'Modern, effective treatment for piles, anal fissure, and fistula including minimally invasive and surgical options.',
+      },
+      {
+        id: 'ibs-and-colitis',
+        name: 'IBS & Colitis Management',
+        description: "Comprehensive management of Irritable Bowel Syndrome, Crohn's disease, and ulcerative colitis with diet guidance.",
+      },
+      {
+        id: 'liver-and-pancreas',
+        name: 'Liver & Pancreas Disorders',
+        description: 'Expert evaluation and management of fatty liver, jaundice, hepatitis, pancreatitis, and other digestive organ disorders.',
+      },
+      {
+        id: 'hernia-surgery',
+        name: 'Hernia Surgery',
+        description: 'Laparoscopic and open hernia repair with mesh for inguinal, umbilical, and incisional hernias with low recurrence.',
+      },
+    ],
+  },
+  '/appointment': {
+    type: 'MedicalWebPage',
+    name: 'Book an Appointment',
+  },
+  '/testimonials': {
+    type: 'WebPage',
+    name: 'Patient Reviews & Testimonials',
+  },
+  '/contact': {
+    type: 'ContactPage',
+    name: 'Contact Us',
+  },
+  '/privacy': {
+    type: 'WebPage',
+    name: 'Privacy Policy',
+  },
+  '/terms': {
+    type: 'WebPage',
+    name: 'Terms of Service',
+  },
+  '/disclaimer': {
+    type: 'MedicalWebPage',
+    name: 'Medical Disclaimer',
+  },
+};
+
+function getRouteStructuredData(path, meta) {
+  const config = PAGE_SCHEMA_CONFIG[path];
+  if (!config) return null;
+
+  const canonicalUrl = path === '/' ? 'https://gastroclinic27.com/' : `https://gastroclinic27.com${path}`;
+  const graph = [];
+
+  // 1. WebPage entity
+  const webPageEntity = {
+    '@type': config.type,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: meta.title,
+    description: meta.description,
+    isPartOf: {
+      '@id': 'https://gastroclinic27.com/#website',
+    },
+    about: {
+      '@id': 'https://gastroclinic27.com/#organization',
+    },
+    inLanguage: 'en-IN',
+  };
+
+  if (path !== '/') {
+    webPageEntity.breadcrumb = {
+      '@id': `${canonicalUrl}#breadcrumb`,
+    };
+  }
+
+  graph.push(webPageEntity);
+
+  // 2. BreadcrumbList entity for subpages
+  if (path !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://gastroclinic27.com/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: config.name,
+          item: canonicalUrl,
+        },
+      ],
+    });
+  }
+
+  // 3. MedicalProcedure items for /services
+  if (config.services && config.services.length > 0) {
+    config.services.forEach((s) => {
+      graph.push({
+        '@type': 'MedicalProcedure',
+        '@id': `https://gastroclinic27.com/services#${s.id}`,
+        name: s.name,
+        description: s.description,
+        url: 'https://gastroclinic27.com/services',
+        provider: {
+          '@id': 'https://gastroclinic27.com/#organization',
+        },
+      });
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
 function TitleUpdater() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -129,25 +286,43 @@ function TitleUpdater() {
       ogDesc.setAttribute('content', meta.description);
     }
 
-    // 3. Maintain accurate self-referential canonical URL & og:url
-    const canonicalPath = normalizedPath === '/' ? '/' : normalizedPath;
-    const canonicalHref = `https://gastroclinic27.com${canonicalPath}`;
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalHref);
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', canonicalHref);
-    }
-
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
       ogTitle.setAttribute('content', meta.title);
+    }
+
+    // 3. Canonical Tag & OpenGraph URL Management
+    // For valid indexable routes, maintain exactly one self-referencing absolute canonical URL.
+    // For 404 error routes, remove canonical link to prevent conflicting signals with noindex.
+    const canonicalLinks = document.querySelectorAll('link[rel="canonical"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+
+    if (isKnownRoute) {
+      const canonicalPath = normalizedPath === '/' ? '/' : normalizedPath;
+      const canonicalHref = `https://gastroclinic27.com${canonicalPath}`;
+
+      let canonicalLink = canonicalLinks[0];
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonicalHref);
+
+      // Clean up any extraneous duplicate canonical tags
+      for (let i = 1; i < canonicalLinks.length; i++) {
+        canonicalLinks[i].remove();
+      }
+
+      if (ogUrl) {
+        ogUrl.setAttribute('content', canonicalHref);
+      }
+    } else {
+      // 404 / unknown route: remove canonical link so search engines do not canonicalize non-existent URLs
+      canonicalLinks.forEach((link) => link.remove());
+      if (ogUrl) {
+        ogUrl.removeAttribute('content');
+      }
     }
 
     // 4. Prevent indexing of soft 404s for unknown routes
@@ -162,7 +337,56 @@ function TitleUpdater() {
     } else if (robotsMeta) {
       robotsMeta.setAttribute('content', 'index, follow');
     }
+
+    // 5. Page-level Structured Data (JSON-LD)
+    let pageSchemaScript = document.getElementById('route-schema');
+    if (isKnownRoute) {
+      const schemaData = getRouteStructuredData(normalizedPath, meta);
+      if (schemaData) {
+        if (!pageSchemaScript) {
+          pageSchemaScript = document.createElement('script');
+          pageSchemaScript.id = 'route-schema';
+          pageSchemaScript.type = 'application/ld+json';
+          document.head.appendChild(pageSchemaScript);
+        }
+        pageSchemaScript.textContent = JSON.stringify(schemaData);
+      } else if (pageSchemaScript) {
+        pageSchemaScript.remove();
+      }
+    } else if (pageSchemaScript) {
+      pageSchemaScript.remove();
+    }
   }, [pathname]);
+  return null;
+}
+
+function UrlNormalizer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const { pathname, search, hash } = location;
+
+    // Detect /index.html, uppercase characters, trailing slashes on subpages, or repeated slashes
+    const isIndexHtml = pathname.toLowerCase() === '/index.html';
+    const hasUpperCase = /[A-Z]/.test(pathname);
+    const hasTrailingSlash = pathname.length > 1 && pathname.endsWith('/');
+    const hasRepeatedSlashes = /\/{2,}/.test(pathname);
+
+    if (isIndexHtml || hasUpperCase || hasTrailingSlash || hasRepeatedSlashes) {
+      let normalizedPath = pathname
+        .replace(/\/+/g, '/')
+        .toLowerCase()
+        .replace(/(.+)\/$/, '$1');
+
+      if (normalizedPath === '/index.html') {
+        normalizedPath = '/';
+      }
+
+      navigate(`${normalizedPath}${search}${hash}`, { replace: true });
+    }
+  }, [location, navigate]);
+
   return null;
 }
 
@@ -202,7 +426,9 @@ function AnimatedRoutes() {
         <Suspense fallback={<div className="min-h-screen" />}>
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/doctor" element={<DoctorPage />} />
           <Route path="/clinics" element={<ClinicsPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/appointment" element={<AppointmentPage />} />
@@ -234,6 +460,7 @@ export default function App() {
         {showSplash && <SplashScreen key="splash" onDone={() => setShowSplash(false)} />}
       </AnimatePresence>
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <UrlNormalizer />
       <ScrollToTop />
       <TitleUpdater />
       <div className="flex flex-col min-h-screen">
@@ -241,7 +468,9 @@ export default function App() {
         <main className="flex-1"><AnimatedRoutes /></main>
         <Footer />
         <WhatsAppButton />
-        <DrVayuGuide />
+        <Suspense fallback={null}>
+          <DrVayuGuide />
+        </Suspense>
       </div>
     </BrowserRouter>
     </>

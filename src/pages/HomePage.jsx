@@ -11,6 +11,32 @@ import { WEB3FORMS_KEY } from '../lib/config';
 
 const SERVICE_ICON_MAP = { Activity, Stethoscope, Shield, Heart, MessageCircle, Users, Syringe };
 
+const SERVICE_SLUG_MAP = {
+  1: 'endoscopy',
+  2: 'laparoscopic-surgery',
+  3: 'gallbladder-stone',
+  4: 'piles-and-fissure',
+  5: 'ibs-and-colitis',
+  6: 'liver-and-pancreas',
+  7: 'hernia-surgery',
+};
+
+const SPECIALTY_LINK_MAP = {
+  'Laparoscopic Surgery': '/services#laparoscopic-surgery',
+  'GI Endoscopy & Colonoscopy (Coming Soon)': '/services#endoscopy',
+  'Gallbladder Stone Treatment': '/services#gallbladder-stone',
+  'Hernia & Appendix Surgery': '/services#hernia-surgery',
+  'Piles, Fissure & Fistula': '/services#piles-and-fissure',
+  'Liver & Pancreas Disorders': '/services#liver-and-pancreas',
+  'IBS & Colitis Management': '/services#ibs-and-colitis',
+  'Digestive Issues': '/services',
+  'Gastrointestinal Ailments': '/services',
+  'Robotic Surgery (Coming Soon)': '/services',
+  'Bariatric Procedures (Coming Soon)': '/services',
+  'Weight Management': '/services',
+  'Affordable Patient Care': '/about',
+};
+
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6, ease: 'easeOut' } }),
@@ -100,34 +126,44 @@ function GlassStatCard({ num, decimals = 0, suffix = '', label, icon: Icon, icon
 
 const educationResources = [
   {
-    img: '/images/digestive-system.jpg',
+    img: '/images/digestive-system.webp',
     title: 'Digestive System Anatomy',
     desc: 'Complete anatomy of the gastrointestinal tract explained',
     tag: 'Education',
+    width: 843,
+    height: 1264,
   },
   {
-    img: '/images/bristol-chart.jpg',
+    img: '/images/bristol-chart.webp',
     title: 'Bristol Stool Chart',
     desc: 'Understand what your stool says about your gut health',
     tag: 'Diagnosis',
+    width: 522,
+    height: 714,
   },
   {
-    img: '/images/ibs-diet.jpg',
+    img: '/images/ibs-diet.webp',
     title: 'IBS Diet Guide',
     desc: 'What to eat and avoid if you have Irritable Bowel Syndrome',
     tag: 'Nutrition',
+    width: 1198,
+    height: 1600,
   },
   {
-    img: '/images/rda-macro.jpg',
+    img: '/images/rda-macro.webp',
     title: 'Macro Nutrients RDA',
     desc: 'Recommended daily allowance of carbs, protein, fat & more',
     tag: 'Nutrition',
+    width: 1536,
+    height: 1024,
   },
   {
-    img: '/images/rda-micro.jpg',
+    img: '/images/rda-micro.webp',
     title: 'Trace & Micro Nutrients',
     desc: 'Daily requirements of vitamins, minerals & micronutrients',
     tag: 'Nutrition',
+    width: 1536,
+    height: 1024,
   },
 ];
 
@@ -139,11 +175,11 @@ const clinicValues = [
 ];
 
 const allClinics = [
-  { src: '/images/clinic1.jpg', label: 'Shahjahanpur', day: 'Mon – Sat',      time: '2:00 PM – 6:00 PM',  tag: 'Main Clinic' },
-  { src: '/images/clinic2.jpg', label: 'Nigohi',       day: 'Every Friday',   time: '10:00 AM – 1:00 PM', tag: 'OPD' },
-  { src: '/images/clinic3.jpg', label: 'Shahabad',     day: 'Every Tuesday',  time: '10:00 AM – 1:00 PM', tag: 'OPD' },
-  { src: '/images/clinic4.jpg', label: 'Tilhar',       day: 'Every Thursday', time: '10:00 AM – 1:00 PM', tag: 'OPD' },
-  { src: '/images/clinic5.jpg', label: 'Powayan',      day: 'Every Sunday',   time: '2:00 PM – 6:00 PM',  tag: 'OPD' },
+  { src: '/images/clinic1.webp', label: 'Shahjahanpur', day: 'Mon – Sat',      time: '2:00 PM – 6:00 PM',  tag: 'Main Clinic', width: 1151, height: 1367 },
+  { src: '/images/clinic2.webp', label: 'Nigohi',       day: 'Every Friday',   time: '10:00 AM – 1:00 PM', tag: 'OPD',         width: 1254, height: 1254 },
+  { src: '/images/clinic3.webp', label: 'Shahabad',     day: 'Every Tuesday',  time: '10:00 AM – 1:00 PM', tag: 'OPD',         width: 1254, height: 1254 },
+  { src: '/images/clinic4.webp', label: 'Tilhar',       day: 'Every Thursday', time: '10:00 AM – 1:00 PM', tag: 'OPD',         width: 1217, height: 1292 },
+  { src: '/images/clinic5.webp', label: 'Powayan',      day: 'Every Sunday',   time: '2:00 PM – 6:00 PM',  tag: 'OPD',         width: 1254, height: 1254 },
 ];
 
 function ClinicShowcase() {
@@ -173,7 +209,7 @@ function ClinicShowcase() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, ease: 'easeInOut' }}
             >
-              <img src={clinic.src} alt={clinic.label} className="w-full h-auto" loading="lazy" />
+              <img src={clinic.src} alt={clinic.label} className="w-full h-auto" loading="lazy" decoding="async" width={clinic.width} height={clinic.height} />
               {/* Gradient overlay — desktop only */}
               <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             </motion.div>
@@ -262,7 +298,7 @@ function ClinicShowcase() {
           >
             {/* Thumbnail */}
             <div className="w-12 h-10 lg:w-16 lg:h-14 rounded-xl overflow-hidden shrink-0">
-              <img src={c.src} alt={c.label} className="w-full h-full object-cover" loading="lazy" />
+              <img src={c.src} alt={`${c.label} clinic thumbnail`} className="w-full h-full object-cover" loading="lazy" decoding="async" width="64" height="56" />
             </div>
 
             {/* Info */}
@@ -395,6 +431,7 @@ function AppointmentSection() {
                       onChange={handleChange}
                       required
                       placeholder="Your full name"
+                      autoComplete="name"
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
                     />
                   </div>
@@ -407,6 +444,8 @@ function AppointmentSection() {
                       required
                       placeholder="+91 XXXXX XXXXX"
                       type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
                     />
                   </div>
@@ -516,10 +555,13 @@ function AppointmentSection() {
             {/* Consultation Image */}
             <div className="relative rounded-3xl overflow-hidden shadow-xl group">
               <img
-                src="/images/consultation.jpg"
+                src="/images/consultation.webp"
                 alt="Doctor Consultation at Gastro Clinic 27"
                 className="w-full h-auto"
                 loading="lazy"
+                decoding="async"
+                width="1086"
+                height="1448"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
@@ -658,9 +700,13 @@ export default function HomePage() {
                 style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1)' }}
               >
                 <img
-                  src="/images/logo2.png"
+                  src="/images/logo2.webp"
                   alt="गैस्ट्रो क्लिनिक 27"
                   className="w-72 h-auto object-contain"
+                  width="288"
+                  height="288"
+                  fetchPriority="high"
+                  decoding="async"
                 />
 
                 {/* Bottom tagline strip */}
@@ -680,7 +726,7 @@ export default function HomePage() {
 
         {/* Wave bottom */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto block">
             <path d="M0 80V40C360 0 720 80 1440 20V80H0Z" className="fill-white dark:fill-primary-950" />
           </svg>
         </div>
@@ -740,6 +786,9 @@ export default function HomePage() {
                     alt="Expert Gastroenterologist"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
+                    decoding="async"
+                    width="320"
+                    height="384"
                   />
                 </div>
 
@@ -818,7 +867,9 @@ export default function HomePage() {
                   {doctorInfo.specialties.slice(0, 6).map(spec => (
                     <div key={spec} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-accent-500 shrink-0" />
-                      <span>{spec}</span>
+                      <Link to={SPECIALTY_LINK_MAP[spec] || '/services'} className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        {spec}
+                      </Link>
                     </div>
                   ))}
                 </div>
@@ -881,7 +932,11 @@ export default function HomePage() {
                 <div className={`w-12 h-12 rounded-xl ${s.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                   <ServiceIcon className="w-6 h-6" />
                 </div>
-                <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-2">{s.title}</h3>
+                <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-2">
+                  <Link to={`/services#${SERVICE_SLUG_MAP[s.id] || ''}`} className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                    {s.title}
+                  </Link>
+                </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-2">{s.description}</p>
               </motion.div>
               );
@@ -952,10 +1007,13 @@ export default function HomePage() {
             >
               <div className="rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="/images/consultation2.jpg"
+                  src="/images/consultation2.webp"
                   alt="Gastro Clinic 27 – Doctor Consultation"
                   className="w-full h-auto"
                   loading="lazy"
+                  decoding="async"
+                  width="1278"
+                  height="1230"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -1026,10 +1084,13 @@ export default function HomePage() {
                 className="rounded-3xl overflow-hidden shadow-2xl"
               >
                 <img
-                  src="/images/illness_reason.jpg"
+                  src="/images/illness_reason.webp"
                   alt="Gastro Clinic 27 – Common Gastro Illness Reasons"
                   className="w-full h-auto"
                   loading="lazy"
+                  decoding="async"
+                  width="1254"
+                  height="1254"
                 />
               </motion.div>
 
@@ -1126,6 +1187,9 @@ export default function HomePage() {
                     alt={resource.title}
                     className="w-full object-contain block"
                     loading="lazy"
+                    decoding="async"
+                    width={resource.width}
+                    height={resource.height}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <span className="absolute top-3 left-3 bg-primary-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
@@ -1207,9 +1271,14 @@ export default function HomePage() {
         {/* Background clinic image */}
         
           <img
-            src="/images/clinic_img1.jpg"
+            src="/images/clinic_img1.webp"
             alt=""
-            className="absolute inset-0 w-full h-full block"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full block object-cover"
+            loading="lazy"
+            decoding="async"
+            width="1467"
+            height="951"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary-900/70 via-primary-950/60 to-primary-950/75" />
         

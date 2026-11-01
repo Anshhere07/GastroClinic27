@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 import { testimonials } from '../data';
@@ -5,6 +6,23 @@ import { testimonials } from '../data';
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6 } }),
+};
+
+const serviceLinkMap = {
+  'Gallbladder Surgery': '/services#gallbladder-stone',
+  'Piles Treatment': '/services#piles-and-fissure',
+  'Digestive Diagnosis': '/services',
+  'Liver Disorder': '/services#liver-and-pancreas',
+  'IBS Management': '/services#ibs-and-colitis',
+  'Hernia Surgery': '/services#hernia-surgery',
+};
+
+const locationClinicMap = {
+  'Shahjahanpur': 'clinic-1',
+  'Nigohi': 'clinic-2',
+  'Shahabad': 'clinic-3',
+  'Tilhar': 'clinic-4',
+  'Powayan': 'clinic-5',
 };
 
 export default function TestimonialsPage() {
@@ -73,9 +91,12 @@ export default function TestimonialsPage() {
                 </p>
 
                 {/* Service Tag */}
-                <span className="inline-block text-xs bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 px-3 py-1 rounded-full font-medium mb-5">
+                <Link
+                  to={serviceLinkMap[t.service] || '/services'}
+                  className="inline-block text-xs bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/60 px-3 py-1 rounded-full font-medium mb-5 transition-colors self-start"
+                >
                   {t.service}
-                </span>
+                </Link>
 
                 {/* Author */}
                 <div className="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
@@ -84,7 +105,13 @@ export default function TestimonialsPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-gray-800 dark:text-white text-sm">{t.name}, {t.age}</p>
-                    <p className="text-xs text-gray-400">{t.location} · {t.date}</p>
+                    <p className="text-xs text-gray-400">
+                      {locationClinicMap[t.location] ? (
+                        <Link to={`/clinics#${locationClinicMap[t.location]}`} className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                          {t.location}
+                        </Link>
+                      ) : t.location} · {t.date}
+                    </p>
                   </div>
                 </div>
               </motion.div>

@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { X, Send } from 'lucide-react';
 import { clinics } from '../data';
 
-const DOCTOR_IMG = '/images/doctor-cartoon.png';
+const DOCTOR_IMG = '/images/doctor-cartoon.webp';
 
 // Booking link always points at the site the patient is currently on
 // (localhost in dev, the deployed domain in production).
@@ -260,7 +260,7 @@ export default function DrVayuGuide() {
       </AnimatePresence>
 
       {/* Floating widget */}
-      <div style={{ position: 'fixed', bottom: '24px', left: '24px', zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '10px' }}>
+      <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[9999] flex flex-col items-start gap-2.5">
 
         {/* Chat panel */}
         <AnimatePresence>
@@ -270,8 +270,7 @@ export default function DrVayuGuide() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden"
-              style={{ width: '300px', display: 'flex', flexDirection: 'column' }}
+              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col w-[calc(100vw-32px)] sm:w-[320px] max-w-[320px]"
             >
               {/* Header */}
               <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-primary-500 to-primary-600 shrink-0">
@@ -282,7 +281,7 @@ export default function DrVayuGuide() {
                   <p className="text-white font-semibold text-sm leading-none">Dr. Vayu</p>
                   <p className="text-primary-200 text-xs mt-0.5">AI Health Assistant</p>
                 </div>
-                <button onClick={() => setChatOpen(false)} className="text-white/70 hover:text-white transition-colors shrink-0">
+                <button onClick={() => setChatOpen(false)} className="text-white/70 hover:text-white transition-colors shrink-0 p-1" aria-label="Close chat">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -359,7 +358,7 @@ export default function DrVayuGuide() {
                   aria-label="Chat with Dr. Vayu"
                   style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, position: 'relative', display: 'block' }}
                 >
-                  <div style={{ width: '76px', height: '76px', borderRadius: '50%', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.22)', border: '3px solid #fff' }}>
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] rounded-full overflow-hidden shadow-xl border-2 sm:border-[3px] border-white relative">
                     <img src={DOCTOR_IMG} alt="Dr. Vayu" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', transform: 'scale(1.05)' }} />
                   </div>
                   {!chatOpen && (

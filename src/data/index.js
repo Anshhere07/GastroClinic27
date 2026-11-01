@@ -11,7 +11,7 @@ export const doctorInfo = {
   phone: "+91 7007311392",
   email: "admingastroclinic27@gmail.com",
   whatsapp: "+917007311392",
-  photo: "/images/doctor.jpg",
+  photo: "/images/doctor.webp",
   tagline: "Better Digestion, Better Life",
   taglineHindi: "स्वस्थ पाचन, बेहतर जीवन",
 

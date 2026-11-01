@@ -190,16 +190,16 @@ export default function ContactPage() {
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Your Name</label>
-                    <input className="input-field" placeholder="Full name" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                    <input className="input-field" placeholder="Full name" autoComplete="name" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Phone</label>
-                    <input className="input-field" placeholder="Mobile number" type="tel" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                    <input className="input-field" placeholder="Mobile number" type="tel" inputMode="numeric" autoComplete="tel" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Email</label>
-                  <input className="input-field" placeholder="your@email.com" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+                  <input className="input-field" placeholder="your@email.com" type="email" autoComplete="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Message</label>
@@ -219,9 +219,13 @@ export default function ContactPage() {
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{clinics[0].address}</p>
               </div>
               <img
-                src="/images/clinic1.jpg"
+                src="/images/clinic1.webp"
                 alt="Gastro Clinic 27 – Now Open in Shahjahanpur"
                 className="w-full h-auto"
+                loading="lazy"
+                decoding="async"
+                width="1151"
+                height="1367"
               />
             </motion.div>
           </div>

@@ -1,12 +1,139 @@
+# Prevent directory browsing
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Don't rewrite real files or directories (assets, images, etc.)
+  # 1. Force HTTPS and non-www in a single step (prevents 2-hop redirect chain)
+  # Case A: Request contains www. -> redirect directly to https:// non-www in one hop
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Case B: Request is non-HTTPS on non-www -> redirect directly to https://
+  # Includes X-Forwarded-Proto check to prevent loops behind reverse proxies / CDNs
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 2. Redirect raw /index.html and /home to / (prevents duplicate homepage variants)
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+index\.html[/\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^home/?$ / [R=301,L]
+
+  # 3. Strip trailing slashes from non-directory requests (e.g. /about/ -> /about)
+  # QSA explicitly preserves query parameters (e.g. /appointment/?clinic=2 -> /appointment?clinic=2)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} (.+)/$
+  RewriteRule ^ %1 [R=301,L,QSA]
+
+  # 4. Don't rewrite real files or directories (assets, images, robots.txt, sitemap.xml, etc.)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Everything else -> index.html so React Router can handle the route
+  # 5. Everything else -> index.html so React Router can handle SPA client routing
   RewriteRule ^ index.html [L]
 </IfModule>
+
+
+# ----------------------------------------------------------------------
+# Gzip / Deflate Compression
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE font/otf
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/woff2
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Cache-Control & Expires Headers
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Default expiration
+  ExpiresDefault "access plus 1 month"
+
+  # HTML documents - must revalidate to prevent stale bundles
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # Fingerprinted JavaScript & CSS bundles (Vite outputs content hashes)
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+
+  # Images and static media
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # Fonts
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# MIME Types
+# ----------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType application/json .json
+  AddType application/xml .xml
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Block Access to Sensitive Files, Dotfiles, and Backups
+# ----------------------------------------------------------------------
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "(^#.*#|\.(bak|conf|dist|fla|in[ci]|log|orig|psd|sh|sql|sw[op]|env.*)|~)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^(package\.json|package-lock\.json|vite\.config\.js|tailwind\.config\.js|postcss\.config\.js)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # Fingerprinted Vite build assets (immutable cache)
+  <FilesMatch "^(vendor-|index-|[a-zA-Z0-9_-]+-)[a-zA-Z0-9_-]+\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML entry point - must never be cached immutably
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Sitemap and robots
+  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+
+  # Security & Privacy Headers
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://openrouter.ai; frame-ancestors 'self'; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests;"
+</IfModule>
+

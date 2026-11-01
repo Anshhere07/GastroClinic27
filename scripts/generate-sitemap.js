@@ -12,6 +12,7 @@ export const SITE_URL = 'https://gastroclinic27.com';
 export const ROUTES = [
   '/',
   '/about',
+  '/doctor',
   '/clinics',
   '/services',
   '/appointment',
