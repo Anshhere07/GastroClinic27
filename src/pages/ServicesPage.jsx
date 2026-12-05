@@ -34,8 +34,8 @@ export default function ServicesPage() {
               <Stethoscope className="w-4 h-4" /> Medical Services
             </span>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Our Medical Services</h1>
-            <p className="text-white/85 text-base sm:text-xl max-w-xl mx-auto">
-              Comprehensive, evidence-based healthcare services delivered with compassion and expertise.
+            <p className="text-white/85 text-base sm:text-xl max-w-2xl mx-auto">
+              Specialist gastroenterology, laparoscopic surgery, proctology, and liver care across 5 clinics in the Shahjahanpur region.
             </p>
           </motion.div>
         </div>
@@ -61,7 +61,7 @@ export default function ServicesPage() {
                   <div className={`w-14 h-14 rounded-2xl ${service.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
                     <Icon className="w-7 h-7" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white mb-3">{service.title}</h3>
+                  <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white mb-3">{service.title}</h2>
                   <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-5">{service.description}</p>
                   <ul className="space-y-2">
                     {service.features.map((f) => (
@@ -90,11 +90,16 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Why Choose Gastro Clinic 27?</h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Expert gastroenterology care at affordable rates, close to home.</p>
+            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+              Expert gastroenterology care led by{' '}
+              <Link to="/doctor" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">Dr. Akash</Link>{' '}
+              at affordable rates across 5 regional clinics. See{' '}
+              <Link to="/contact" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">patient FAQs</Link>.
+            </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: 'Expert Laparoscopic Surgeons', desc: 'Our FMAS & FIAGES certified surgeons perform advanced laparoscopic procedures with minimal scarring and faster recovery.', icon: Shield, color: 'bg-blue-100 dark:bg-blue-950 text-blue-600' },
+              { title: 'Expert Laparoscopic Surgeons', desc: 'Our NMC-registered surgical team holds MS, DNB, FMAS, FIAGES, and FALS qualifications for minimal-access procedures.', icon: Shield, color: 'bg-blue-100 dark:bg-blue-950 text-blue-600' },
               { title: 'Affordable Gastro Care', desc: 'Quality specialized gastroenterology care at rates accessible to everyone in the Shahjahanpur region.', icon: Heart, color: 'bg-red-100 dark:bg-red-950 text-red-600' },
               { title: 'Advanced Endoscopy (Coming Soon)', desc: 'Diagnostic and therapeutic endoscopy & colonoscopy (coming soon) for accurate diagnosis of all digestive conditions.', icon: Activity, color: 'bg-purple-100 dark:bg-purple-950 text-purple-600' },
               { title: 'Diet & Lifestyle Guidance', desc: 'Personalized diet plans for IBS, fatty liver, post-surgery recovery, and other digestive conditions.', icon: CheckCircle, color: 'bg-green-100 dark:bg-green-950 text-green-600' },

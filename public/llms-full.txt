@@ -1,0 +1,334 @@
+# Gastro Clinic 27 — Full Context & Developer Reference
+
+> Complete AI-ready reference for Gastro Clinic 27 (https://gastroclinic27.com/): clinical directory, lead surgeon profile, all 5 branches, 7 specialist services, appointment rules, FAQs, testimonials, and full React/Vite codebase architecture.
+
+---
+
+## 1. Organization & Clinical Identity
+
+- **Name:** Gastro Clinic 27 (Legal Entity: GASTRO CLINIC 27 PRIVATE LIMITED)
+- **Canonical URL:** https://gastroclinic27.com/
+- **Established:** 2019 (7+ years)
+- **Primary Location:** Shahjahanpur, Uttar Pradesh
+- **Helpline / WhatsApp:** +91 7007311392 / https://wa.me/+917007311392
+- **Email:** admin@gastroclinic27.com
+- **Tagline:** "Better Digestion, Better Life" (स्वस्थ पाचन, बेहतर जीवन)
+- **Lead Surgeon:** Dr. Akash — MBBS, MS (General Surgery), DNB, FMAS, FIAGES, FALS (NMC Registered, IMA Member)
+- **AI Assistant Mascot:** Dr. Vayu (informational chatbot only; not a real doctor)
+- **Scale:** 50,000+ patients treated across 5 clinics
+
+---
+
+## 2. Specialist Medical Services (https://gastroclinic27.com/services)
+
+### 1. GI Endoscopy (Coming Soon)
+- **Canonical Anchor:** `https://gastroclinic27.com/services#endoscopy`
+- **Description:** GI endoscopy and colonoscopy use a thin flexible camera to examine the upper digestive tract and colon for ulcers, bleeding, or polyps; this service is upcoming at Gastro Clinic 27.
+- **Key Features:** Upper GI Endoscopy (Coming Soon), Colonoscopy (Coming Soon), Biopsy, Polypectomy
+
+### 2. Laparoscopic Surgery
+- **Canonical Anchor:** `https://gastroclinic27.com/services#laparoscopic-surgery`
+- **Description:** Laparoscopic (keyhole) surgery uses small abdominal incisions to treat gallbladder stones, appendicitis, and hernias, evaluated individually for suitability.
+- **Key Features:** Cholecystectomy, Appendectomy, Hernia Repair, Minimal Scarring
+
+### 3. Gallbladder Stone
+- **Canonical Anchor:** `https://gastroclinic27.com/services#gallbladder-stone`
+- **Description:** Gallbladder stone care combines ultrasound (USG) evaluation, diet guidance, and laparoscopic removal (cholecystectomy) when clinically indicated.
+- **Key Features:** USG Diagnosis, Laparoscopic Removal, Diet Counseling, Follow-up Care
+
+### 4. Piles & Fissure
+- **Canonical Anchor:** `https://gastroclinic27.com/services#piles-and-fissure`
+- **Description:** Proctology care evaluates piles (hemorrhoids), anal fissures, and fistulas in OPD before advising diet changes, medication, rubber band ligation, or surgery.
+- **Key Features:** Rubber Band Ligation, Surgical Treatment, Diet Advice, Post-op Care
+
+### 5. IBS & Colitis
+- **Canonical Anchor:** `https://gastroclinic27.com/services#ibs-and-colitis`
+- **Description:** Comprehensive management for Irritable Bowel Syndrome (IBS), Crohn's disease, and ulcerative colitis using clinical diagnosis, personalized diet plans, and medication.
+- **Key Features:** Diagnosis & Testing, Diet Planning, Medication, Lifestyle Guidance
+
+### 6. Liver & Pancreas
+- **Canonical Anchor:** `https://gastroclinic27.com/services#liver-and-pancreas`
+- **Description:** Clinical evaluation and treatment for fatty liver, jaundice, hepatitis, cirrhosis, and pancreatitis using liver function tests (LFT), ultrasound, and specialist referrals.
+- **Key Features:** LFT Analysis, Liver USG, Pancreatitis Care, Jaundice Treatment
+
+### 7. Hernia Surgery
+- **Canonical Anchor:** `https://gastroclinic27.com/services#hernia-surgery`
+- **Description:** Surgical repair of inguinal, umbilical, and incisional hernias with mesh using laparoscopic or open techniques selected after clinical examination.
+- **Key Features:** Laparoscopic Repair, Mesh Hernioplasty, Day Surgery Option, Low Recurrence
+
+---
+
+## 3. Clinic Locations, Timings & Booking Slots (https://gastroclinic27.com/clinics)
+
+### 1. Gastro Clinic 27 – Shahjahanpur
+- **Anchor:** `https://gastroclinic27.com/clinics#clinic-1`
+- **Area:** Shahjahanpur
+- **Address:** Main Market Area, Shahjahanpur, Uttar Pradesh
+- **Phone:** +91 9795438953
+- **OPD Timing:** Mon–Sat: 2:00 PM – 6:00 PM (Closed Sundays) (Monday to Saturday)
+- **Available Booking Slots:** 2:00 PM, 2:30 PM, 3:00 PM, 3:30 PM, 4:00 PM, 4:30 PM, 5:00 PM, 5:30 PM
+- **Facilities:** Endoscopy, Laparoscopy, OPD, Consultation
+- **Google Maps:** https://maps.google.com/?q=Shahjahanpur+UP
+- **Direct Booking Link:** https://gastroclinic27.com/appointment?clinic=1#appointment-form
+
+### 2. Gastro Clinic 27 – Nigohi
+- **Anchor:** `https://gastroclinic27.com/clinics#clinic-2`
+- **Area:** Nigohi
+- **Address:** Nigohi, District Shahjahanpur, Uttar Pradesh
+- **Phone:** +91 7460838114
+- **OPD Timing:** Every Friday: 10:00 AM – 1:00 PM (Fridays only)
+- **Available Booking Slots:** 10:00 AM, 10:30 AM, 11:00 AM, 11:30 AM, 12:00 PM, 12:30 PM
+- **Facilities:** OPD, Consultation, Pharmacy, Pathology
+- **Google Maps:** https://maps.google.com/?q=Nigohi+Shahjahanpur+UP
+- **Direct Booking Link:** https://gastroclinic27.com/appointment?clinic=2#appointment-form
+
+### 3. Gastro Clinic 27 – Shahabad
+- **Anchor:** `https://gastroclinic27.com/clinics#clinic-3`
+- **Area:** Shahabad
+- **Address:** Shahabad, District Shahjahanpur, Uttar Pradesh
+- **Phone:** +91 9214603865
+- **OPD Timing:** Every Tuesday: 10:00 AM – 1:00 PM (Tuesdays only)
+- **Available Booking Slots:** 10:00 AM, 10:30 AM, 11:00 AM, 11:30 AM, 12:00 PM, 12:30 PM
+- **Facilities:** OPD, Consultation, Referral
+- **Google Maps:** https://maps.google.com/?q=Shahabad+Shahjahanpur+UP
+- **Direct Booking Link:** https://gastroclinic27.com/appointment?clinic=3#appointment-form
+
+### 4. Gastro Clinic 27 – Tilhar
+- **Anchor:** `https://gastroclinic27.com/clinics#clinic-4`
+- **Area:** Tilhar
+- **Address:** Tilhar, Tehsil Tilhar, Shahjahanpur, Uttar Pradesh
+- **Phone:** +91 8004927277
+- **OPD Timing:** Every Thursday: 10:00 AM – 1:00 PM (Thursdays only)
+- **Available Booking Slots:** 10:00 AM, 10:30 AM, 11:00 AM, 11:30 AM, 12:00 PM, 12:30 PM
+- **Facilities:** OPD, Consultation, Pharmacy, Pathology
+- **Google Maps:** https://maps.google.com/?q=Tilhar+Shahjahanpur+UP
+- **Direct Booking Link:** https://gastroclinic27.com/appointment?clinic=4#appointment-form
+
+### 5. Gastro Clinic 27 – Powayan
+- **Anchor:** `https://gastroclinic27.com/clinics#clinic-5`
+- **Area:** Powayan
+- **Address:** Powayan, District Shahjahanpur, Uttar Pradesh
+- **Phone:** +91 8853810978
+- **OPD Timing:** Every Sunday: 2:00 PM – 6:00 PM (Sundays only)
+- **Available Booking Slots:** 2:00 PM, 2:30 PM, 3:00 PM, 3:30 PM, 4:00 PM, 4:30 PM, 5:00 PM, 5:30 PM
+- **Facilities:** OPD, Consultation, Pathology
+- **Google Maps:** https://maps.google.com/?q=Powayan+Shahjahanpur+UP
+- **Direct Booking Link:** https://gastroclinic27.com/appointment?clinic=5#appointment-form
+
+---
+
+## 4. Doctor Profile & Credentials (https://gastroclinic27.com/doctor)
+
+# Dr. Akash — Consultant Gastrointestinal & Advanced Laparoscopic Surgeon
+
+> Consult Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS), NMC-registered specialist gastro and laparoscopic surgeon at Gastro Clinic 27 across 5 clinics in Shahjahanpur region.
+
+- **Canonical URL:** https://gastroclinic27.com/doctor
+- **Credentials:** MBBS · MS (General Surgery) · DNB · FMAS · FIAGES · FALS
+- **Registration & Membership:** National Medical Commission (NMC) Registered · Member, Indian Medical Association (IMA)
+- **Clinical Service:** 7+ years (since 2019) · 50,000+ patients treated
+- **Helpline:** +91 7007311392
+
+## Verified Qualifications & Fellowships
+
+- **MBBS:** Bachelor of Medicine & Bachelor of Surgery
+- **MS:** Master of Surgery (General Surgery) — Prestigious Government Medical College
+- **DNB:** Diplomate of National Board (General Surgery) — National Board of Examinations (NBE), India
+- **FMAS:** Fellowship in Minimal Access Surgery
+- **FIAGES:** Fellow of Indian Association of Gastrointestinal Endo Surgeons
+- **FALS:** Fellowship in Advanced Laparoscopic Surgery — Indian Association of Gastrointestinal Endo Surgeons (IAGES)
+- **NMC:** National Medical Commission Registered Medical Practitioner
+
+## Clinical Focus Areas
+
+- [Laparoscopic Gallbladder Surgery](https://gastroclinic27.com/services#gallbladder-stone): Minimally invasive laparoscopic cholecystectomy for gallstones.
+- [Laparoscopic Hernia & Appendix Surgery](https://gastroclinic27.com/services#hernia-surgery): Keyhole mesh repair for inguinal, umbilical, and incisional hernias and appendectomy.
+- [Piles, Fissure & Fistula Treatment](https://gastroclinic27.com/services#piles-and-fissure): Modern proctology including minimally invasive therapies, rubber band ligation, and surgical repair.
+- [IBS & Chronic Digestive Disorder Management](https://gastroclinic27.com/services#ibs-and-colitis): Evidence-based care for IBS, ulcerative colitis, Crohn's disease, constipation, and acidity.
+- [Liver, Gallbladder & Pancreatic Care](https://gastroclinic27.com/services#liver-and-pancreas): Evaluation and treatment for fatty liver, jaundice, viral hepatitis, and pancreatitis.
+- [Diagnostic Endoscopy Guidance & Referral](https://gastroclinic27.com/services#endoscopy): Clinical evaluation and pre-procedure counseling for upper GI endoscopy and colonoscopy.
+
+## Consultation Schedule Across 5 Clinics
+
+- **Shahjahanpur:** Mon–Sat: 2:00 PM – 6:00 PM (Closed Sundays) · Phone: +91 9795438953 · [Book](https://gastroclinic27.com/appointment?clinic=1#appointment-form)
+- **Nigohi:** Every Friday: 10:00 AM – 1:00 PM · Phone: +91 7460838114 · [Book](https://gastroclinic27.com/appointment?clinic=2#appointment-form)
+- **Shahabad:** Every Tuesday: 10:00 AM – 1:00 PM · Phone: +91 9214603865 · [Book](https://gastroclinic27.com/appointment?clinic=3#appointment-form)
+- **Tilhar:** Every Thursday: 10:00 AM – 1:00 PM · Phone: +91 8004927277 · [Book](https://gastroclinic27.com/appointment?clinic=4#appointment-form)
+- **Powayan:** Every Sunday: 2:00 PM – 6:00 PM · Phone: +91 8853810978 · [Book](https://gastroclinic27.com/appointment?clinic=5#appointment-form)
+
+
+---
+
+## 5. Team Credentials, Achievements & Milestones (https://gastroclinic27.com/about)
+
+### Credentials
+- All associated doctors are registered with the National Medical Commission (NMC)
+- Our surgeons hold FMAS – Fellowship in Minimal Access Surgery
+- FIAGES – Fellow of the Indian Association of Gastrointestinal Endo Surgeons
+- FALS – Fellowship in Advanced Laparoscopic Surgery (IAGES)
+- DNB – National Board of Examinations, India
+- MS (Surgery) – Prestigious Government Medical Colleges
+- Advanced Laparoscopic & Therapeutic Endoscopy trained specialists
+- Member – Indian Medical Association (IMA)
+
+### Achievements
+- **Best Gastro Clinic – Shahjahanpur Region** (2023) — UP Medical Council
+- **Excellence in Rural Healthcare Delivery** (2022) — Healthcare Excellence India
+- **Affordable Healthcare Initiative Award** (2019) — Shahjahanpur Medical Association
+- **Community Health Service Award** (2022) — Rotary International – UP Chapter
+
+### Milestones
+- **2019 — Gastro Clinic 27 Founded** (Shahjahanpur, Uttar Pradesh): Established with a mission to bring affordable specialist gastro care to Shahjahanpur and surrounding communities.
+- **2022 — Nigohi & Shahabad Clinics** (District Shahjahanpur): Expanded to Nigohi and Shahabad, extending reach to underserved populations in the district.
+- **2023 — 10,000 Patients Milestone** (Gastro Clinic 27 Network): Crossed 10,000 patients treated — a milestone that affirmed community trust and clinical excellence.
+- **2024 — Tilhar Clinic Launched** (Tilhar, Shahjahanpur): Fourth OPD location opened in Tilhar, strengthening our multi-location presence across the region.
+- **2025 — Powayan Clinic & 30,000 Patients** (Powayan, Shahjahanpur): Fifth clinic opened in Powayan. Reached 30,000 cumulative patients served across all locations.
+- **2026 — 50,000+ Patients Served** (Gastro Clinic 27 Network): Crossed the 50,000 patients treated milestone — cementing our position as the region's most trusted gastro network.
+
+---
+
+## 6. Appointment Booking Rules (https://gastroclinic27.com/appointment)
+
+- `type`: Consultation type (`In-Person`)
+- `name`: Patient full name (required)
+- `mobile`: 10-digit Indian mobile number matching `/^[6-9]\d{9}$/` (required)
+- `age`: Numeric age `1–120` (required)
+- `gender`: Selected gender (required)
+- `clinic`: Clinic ID `1–5` (required; supports `?clinic=<id>` query parameter)
+- `date`: Preferred date within next 90 days, validated against clinic OPD days (required)
+- `time`: Preferred slot from `clinicTimeSlots[clinic]` (required)
+- `symptoms`: Optional symptoms/reason description
+
+## Clinic OPD Day Rules & Time Slots
+
+- **Clinic 1 — Shahjahanpur** (Monday to Saturday): 2:00 PM, 2:30 PM, 3:00 PM, 3:30 PM, 4:00 PM, 4:30 PM, 5:00 PM, 5:30 PM
+- **Clinic 2 — Nigohi** (Fridays only): 10:00 AM, 10:30 AM, 11:00 AM, 11:30 AM, 12:00 PM, 12:30 PM
+- **Clinic 3 — Shahabad** (Tuesdays only): 10:00 AM, 10:30 AM, 11:00 AM, 11:30 AM, 12:00 PM, 12:30 PM
+- **Clinic 4 — Tilhar** (Thursdays only): 10:00 AM, 10:30 AM, 11:00 AM, 11:30 AM, 12:00 PM, 12:30 PM
+- **Clinic 5 — Powayan** (Sundays only): 2:00 PM, 2:30 PM, 3:00 PM, 3:30 PM, 4:00 PM, 4:30 PM, 5:00 PM, 5:30 PM
+
+---
+
+## 7. Frequently Asked Questions (https://gastroclinic27.com/contact)
+
+**Q1: How do I book an appointment at Gastro Clinic 27?**
+You can book an appointment online on the Appointment page, or by calling or messaging WhatsApp at +91 7007311392. Walk-in patients are also welcome during scheduled OPD hours across all 5 clinic locations.
+
+**Q2: Who is the doctor at Gastro Clinic 27, and what are his qualifications?**
+Dr. Akash is the Consultant Gastrointestinal and Advanced Laparoscopic Surgeon at Gastro Clinic 27. He holds MBBS, MS (General Surgery), DNB, FMAS, FIAGES, and FALS qualifications and is registered with the National Medical Commission (NMC).
+
+**Q3: When should I consult a gastroenterologist or GI surgeon?**
+You should schedule an OPD evaluation if you experience persistent abdominal pain, recurring acidity or ulcers, diagnosed gallbladder stones, hernia swelling, bleeding or pain from piles or fissures, jaundice, fatty liver, or ongoing bowel changes such as IBS.
+
+**Q4: What are the OPD timings at Shahjahanpur and other branches?**
+Gastro Clinic 27 Shahjahanpur is open Monday to Saturday from 2:00 PM to 6:00 PM (closed Sundays). Weekly OPDs run in Shahabad (Tuesday, 10:00 AM–1:00 PM), Tilhar (Thursday, 10:00 AM–1:00 PM), Nigohi (Friday, 10:00 AM–1:00 PM), and Powayan (Sunday, 2:00 PM–6:00 PM).
+
+**Q5: What conditions are treated with laparoscopic (keyhole) surgery?**
+Our NMC-registered surgical team performs laparoscopic surgery for gallbladder stones (cholecystectomy), appendicitis (appendectomy), and inguinal, umbilical, or incisional hernias. Final surgical suitability is decided after clinical evaluation.
+
+**Q6: How is laparoscopic surgery different from open surgery?**
+Laparoscopic surgery uses small keyhole incisions with a camera and specialized instruments rather than a single larger abdominal incision. Whether a laparoscopic or open approach (such as for hernia repair) is more appropriate depends on each patient's clinical examination and medical history.
+
+**Q7: When is surgery recommended for gallbladder stones?**
+Gallbladder stones are assessed using ultrasound (USG) findings and your symptoms during an OPD consultation. When surgery is clinically indicated, laparoscopic removal of the gallbladder (cholecystectomy) is discussed along with dietary counseling and follow-up care.
+
+**Q8: How are piles, anal fissure, and fistula treated?**
+Treatment depends on the exact diagnosis made during your OPD consultation. Options range from dietary fiber and medical management to minimally invasive rubber band ligation or surgical procedures when required.
+
+**Q9: What is the difference between IBS and colitis?**
+Irritable Bowel Syndrome (IBS) is a functional bowel disorder causing cramping, bloating, constipation, or diarrhea without intestinal inflammation, while colitis involves inflammation of the colon (such as ulcerative colitis or Crohn's disease). Both require clinical evaluation for tailored diet and medication.
+
+**Q10: What are GI endoscopy and colonoscopy, and are they available now?**
+Upper GI endoscopy examines the food pipe, stomach, and upper small intestine, while colonoscopy examines the large intestine using a flexible camera—often used to evaluate ulcers, bleeding, or polyps (preparation instructions are provided by the advising doctor). Both services are currently upcoming (Coming Soon) at Gastro Clinic 27; call +91 7007311392 for availability updates.
+
+**Q11: Does Gastro Clinic 27 treat liver and pancreas disorders?**
+Yes, we evaluate and manage fatty liver, hepatitis, jaundice, cirrhosis, and pancreatitis using liver function tests (LFT), ultrasound review, medical therapy, and specialist referrals when needed.
+
+**Q12: Does Gastro Clinic 27 provide diet guidance for gut problems?**
+Yes. Personalized dietary guidance is provided as part of care for Irritable Bowel Syndrome (IBS), colitis, fatty liver, acidity, and post-surgical recovery.
+
+**Q13: What are the consultation charges at Gastro Clinic 27?**
+Consultation and surgical fees are structured to remain affordable for patients across the region. Because exact charges depend on the visit or procedure, please call +91 7007311392 during working hours (Mon–Sat, 10 AM–6 PM) for current fee details.
+
+**Q14: What should I bring to my OPD consultation?**
+Please bring any previous prescriptions, ultrasound (USG) or imaging films/reports, recent blood or liver function test (LFT) results, and a list of medicines you currently take so the doctor can review your history accurately.
+
+**Q15: What should I do in a gastro emergency?**
+For severe abdominal pain, vomiting blood, or acute symptoms, do not wait for an online slot—call +91 7007311392 immediately or visit the nearest hospital emergency department for urgent care.
+
+---
+
+## 8. Patient Testimonials (https://gastroclinic27.com/testimonials)
+
+- **Vivek Rathour** (Shahjahanpur, December 2026, 5/5 ★, *Gastro & Laparoscopic Care*): "Dr. Aakash is one of the best Gastrointestinal & Laparoscopic Surgeons. Excellent treatment for stomach problems, digestive disorders, and gastrointestinal diseases. Very professional, experienced, and caring doctor. Highly recommended for gastro and laparoscopic surgery!"
+- **Rahul Jauhari** (Shahjahanpur, November 2026, 5/5 ★, *Gastroenterology Consultation*): "Dr. Akash is an excellent gastroenterologist. He listened to my problem patiently and explained it in simple terms. The medication provided relief within 2-3 days. He was very courteous. Thank you from the bottom of my heart."
+- **Shruti Sharma** (Shahjahanpur, October 2026, 5/5 ★, *Digestive Diagnosis*): "Dr. Akash treated my mother, and we had a wonderful experience. He is very patient, listens carefully to patients, and understands the problem in detail. After a proper diagnosis, he immediately provided appropriate treatment. He is a very caring and professional doctor. Highly recommended!"
+- **Abhimanyu Thakur** (Shahjahanpur, October 2026, 5/5 ★, *OPD Consultation*): "Dr aakash panday sir is very good behaviour person"
+- **Amit Gupta** (Shahjahanpur, October 2026, 5/5 ★, *OPD Consultation*): "Good Dr"
+- **Sajal Dixit** (Shahjahanpur, September 2026, 5/5 ★, *Acidity & Gastro Care*): "Shahjahanpur best Doctor who listens patiently and doesn’t rush highly recommended for acidity, and other all kind of gastro issue’s"
+
+---
+
+## 9. Developer & Codebase Architecture (For Coding Assistants)
+
+### Tech Stack
+- **Runtime / Bundler:** React 18.2.0, Vite 5.x (`"type": "module"`), Tailwind CSS 3.3.5 (`darkMode: 'class'`)
+- **Routing & UI:** `react-router-dom` 6.20.0, `framer-motion` 10.16.4, `lucide-react` 0.294.0
+
+### Route Registry (`src/App.jsx`)
+| Path | Lazy Component | Schema Type | Markdown Mirror |
+|---|---|---|---|
+| `/` | `HomePage` | `WebPage` | `/index.html.md` |
+| `/home` | `Navigate -> /` | — | `/index.html.md` |
+| `/about` | `AboutPage` | `AboutPage` | `/about.md` |
+| `/doctor` | `DoctorPage` | `MedicalWebPage` | `/doctor.md` |
+| `/clinics` | `ClinicsPage` | `MedicalWebPage` | `/clinics.md` |
+| `/services` | `ServicesPage` | `MedicalWebPage` | `/services.md` |
+| `/appointment` | `AppointmentPage` | `MedicalWebPage` | `/appointment.md` |
+| `/testimonials` | `TestimonialsPage` | `WebPage` | `/testimonials.md` |
+| `/contact` | `ContactPage` | `ContactPage` | `/contact.md` |
+| `/privacy` | `PrivacyPage` | `WebPage` | `/privacy.md` |
+| `/terms` | `TermsPage` | `WebPage` | `/terms.md` |
+| `/disclaimer` | `DisclaimerPage` | `MedicalWebPage` | `/disclaimer.md` |
+
+### Key Source Modules
+- `src/App.jsx`: `BrowserRouter`, `UrlNormalizer`, `ScrollToTop`, `TitleUpdater` (dynamic `document.title`, `meta[name="description"]`, OpenGraph, canonical `<link>`, `robots`, and `#route-schema` JSON-LD), `AnimatedRoutes`.
+- `src/data/index.js`: Single source of truth for `doctorInfo`, `clinics`, `clinicTimeSlots`, `services`, `testimonials`, `faqs`, `clinicMilestones`, `clinicCredentials`, `clinicAchievements`.
+- `src/lib/config.js`: Exports `WEB3FORMS_KEY` from `import.meta.env.VITE_WEB3FORMS_KEY`.
+- `src/hooks/useDarkMode.js`: Persists `dark` class and `localStorage.darkMode`.
+- `src/components/Navbar.jsx`: Top OPD banner + sticky navigation (7 links: Home, About, Doctor, Clinics, Services, Testimonials, Contact) + dark mode toggle + mobile drawer.
+- `src/components/Footer.jsx`: Clinic quick links, service anchor links, helpline/email, social links, legal links.
+- `src/components/DrVayuGuide.jsx`: Floating AI chat assistant calling OpenRouter `https://openrouter.ai/api/v1/chat/completions` with failover across free models using `VITE_OPENROUTER_API_KEY`.
+- `src/components/WhatsAppButton.jsx`: Fixed WhatsApp quick-chat button targeting `https://wa.me/+917007311392`.
+
+### Environment Variables & Scripts
+- `VITE_WEB3FORMS_KEY`: Web3Forms access key used by `HomePage`, `AppointmentPage`, and `ContactPage`.
+- `VITE_OPENROUTER_API_KEY`: OpenRouter API key used by `DrVayuGuide`.
+- `npm run dev`: Start Vite development server.
+- `npm run prebuild`: Runs `scripts/generate-sitemap.js` and `scripts/generate-llms.js`.
+- `npm run build`: Generates `public/sitemap.xml`, `public/llms.txt`, `public/llms-full.txt`, `public/*.md`, and builds `dist/` via Vite.
+
+### Hosting & SEO Configuration
+- `vercel.json`: Vite framework preset, `dist` output, SPA fallback rewrite (`/(.*) -> /index.html`), static asset cache headers, and UTF-8 headers for `/llms.txt`, `/llms-full.txt`, and `/*.md`.
+- `index.html`: Base metadata, Google Fonts (`DM Sans`, `Playfair Display`), `MedicalOrganization` & 5 `MedicalClinic` JSON-LD entities, and `<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />`.
+
+---
+
+## 10. Legal Summaries
+
+### Privacy Policy (https://gastroclinic27.com/privacy)
+- **Information Collected:** Voluntary form fields (name, mobile number, age, gender, symptoms/conditions). No financial or payment data is collected on the site.
+- **Usage:** Solely to confirm/manage appointments, contact patients via phone/WhatsApp/SMS, and answer inquiries. Data is never sold or rented.
+- **Processing & Storage:** Form submissions are transmitted over HTTPS via Web3Forms.
+- **Cookies / Storage:** Uses browser `localStorage` (`darkMode`) for theme preference only; no tracking or advertising cookies.
+
+### Terms of Service (https://gastroclinic27.com/terms)
+- **Appointment Requests:** Online submissions are appointment requests confirmed by SMS/WhatsApp within 30 minutes during working hours (Mon–Sat, 10 AM – 6 PM).
+- **Not an Emergency Service:** For medical emergencies, call emergency services or visit the nearest hospital immediately; urgent gastro helpline: +91 7007311392.
+- **Governing Law:** Republic of India; jurisdiction in courts of Shahjahanpur, Uttar Pradesh.
+
+### Medical Disclaimer (https://gastroclinic27.com/disclaimer)
+- Website content and AI assistant guidance are for general informational purposes only and do not constitute medical advice, diagnosis, or treatment.
+- Submitting a form or browsing the site does not create a doctor-patient relationship; that relationship begins only after an in-person consultation.
+- All associated doctors are registered with the National Medical Commission (NMC).
+- Do not use the contact form for medical emergencies or urgent clinical advice.

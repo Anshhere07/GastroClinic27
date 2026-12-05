@@ -72,7 +72,7 @@ export default function PrivacyPage() {
 
           <Section title="7. Your Rights">
             <p>You may request access to, correction of, or deletion of personal information we hold about you by contacting us at{' '}
-              <a href="mailto:admingastroclinic27@gmail.com" className="text-primary-600 dark:text-primary-400 hover:underline">admingastroclinic27@gmail.com</a>{' '}
+              <a href="mailto:admin@gastroclinic27.com" className="text-primary-600 dark:text-primary-400 hover:underline">admin@gastroclinic27.com</a>{' '}
               or calling{' '}
               <a href="tel:+917007311392" className="text-primary-600 dark:text-primary-400 hover:underline">+91 7007311392</a>.
             </p>
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
 
           <Section title="9. Contact">
             <p>For any privacy-related concerns, please contact Gastro Clinic 27 at{' '}
-              <a href="mailto:admingastroclinic27@gmail.com" className="text-primary-600 dark:text-primary-400 hover:underline">admingastroclinic27@gmail.com</a>.
+              <a href="mailto:admin@gastroclinic27.com" className="text-primary-600 dark:text-primary-400 hover:underline">admin@gastroclinic27.com</a>.
             </p>
           </Section>
         </motion.div>

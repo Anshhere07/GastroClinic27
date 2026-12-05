@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, MessageSquare, ChevronDown, Send, CheckCircle } from 'lucide-react';
 import { doctorInfo, clinics, faqs } from '../data';
 import { WEB3FORMS_KEY } from '../lib/config';
@@ -14,6 +14,8 @@ const fadeUp = {
 
 function FAQItem({ faq, idx }) {
   const [open, setOpen] = useState(false);
+  const questionId = `faq-question-${idx}`;
+  const answerId = `faq-answer-${idx}`;
   return (
     <motion.div
       custom={idx}
@@ -23,26 +25,45 @@ function FAQItem({ faq, idx }) {
       viewport={{ once: true }}
       className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
     >
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between p-5 text-left bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+      <h3 className="font-body text-sm font-semibold m-0">
+        <button
+          id={questionId}
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls={answerId}
+          className="w-full flex items-center justify-between p-5 text-left bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+        >
+          <span className="font-semibold text-gray-800 dark:text-white text-sm pr-4">{faq.q}</span>
+          <ChevronDown className={`w-5 h-5 text-primary-500 shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      </h3>
+      <motion.div
+        id={answerId}
+        role="region"
+        aria-labelledby={questionId}
+        initial={false}
+        animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.3 }}
+        aria-hidden={!open}
+        className="overflow-hidden bg-gray-50 dark:bg-gray-800/50"
       >
-        <span className="font-semibold text-gray-800 dark:text-white text-sm pr-4">{faq.q}</span>
-        <ChevronDown className={`w-5 h-5 text-primary-500 shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
-      </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-gray-50 dark:bg-gray-800/50"
-          >
-            <p className="px-5 pb-5 pt-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{faq.a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <p className="px-5 pb-5 pt-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+          {faq.a}
+          {faq.link && (
+            <>
+              {' '}
+              <Link
+                to={faq.link.to}
+                tabIndex={open ? 0 : -1}
+                className="text-primary-600 dark:text-primary-400 font-medium hover:underline"
+              >
+                {faq.link.label} →
+              </Link>
+            </>
+          )}
+        </p>
+      </motion.div>
     </motion.div>
   );
 }
@@ -116,6 +137,7 @@ export default function ContactPage() {
       {/* Contact Cards */}
       <section className="py-16 bg-[rgba(104,183,164,0.12)] dark:bg-primary-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Direct Contact Options</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
             {[
               {
@@ -237,7 +259,12 @@ export default function ContactPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-12">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-500 dark:text-gray-400">Everything you need to know before your visit.</p>
+            <p className="text-gray-500 dark:text-gray-400">
+              Direct answers about appointments,{' '}
+              <Link to="/doctor" className="text-primary-600 dark:text-primary-400 hover:underline">Dr. Akash</Link>,{' '}
+              <Link to="/services" className="text-primary-600 dark:text-primary-400 hover:underline">gastro services</Link>, and{' '}
+              <Link to="/clinics" className="text-primary-600 dark:text-primary-400 hover:underline">clinic timings</Link>.
+            </p>
           </motion.div>
           <div className="space-y-3">
             {faqs.map((faq, i) => <FAQItem key={i} faq={faq} idx={i} />)}

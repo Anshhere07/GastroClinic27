@@ -169,7 +169,7 @@ const educationResources = [
 
 const clinicValues = [
   { icon: Heart, label: 'Affordable Rates', desc: 'Quality care at rates every patient can afford', color: 'bg-red-100 dark:bg-red-950/40 text-red-600' },
-  { icon: Shield, label: 'Expert Surgeons', desc: 'FMAS · FIAGES · DNB certified specialists', color: 'bg-blue-100 dark:bg-blue-950/40 text-blue-600' },
+  { icon: Shield, label: 'Expert Surgeons', desc: 'FMAS · FIAGES · FALS · DNB certified specialists', color: 'bg-blue-100 dark:bg-blue-950/40 text-blue-600' },
   { icon: MapPin, label: '5 Locations', desc: 'Clinics across Shahjahanpur region', color: 'bg-orange-100 dark:bg-orange-950/40 text-orange-600' },
   { icon: Users, label: '50,000+ Patients', desc: 'Trusted by families across the district', color: 'bg-purple-100 dark:bg-purple-950/40 text-purple-600' },
 ];
@@ -580,7 +580,7 @@ function AppointmentSection() {
               <h3 className="font-display font-bold text-gray-900 dark:text-white text-lg mb-4">Why Book with Us?</h3>
               <ul className="space-y-3">
                 {[
-                  { icon: BadgeCheck, text: 'NMC Registered doctors — FMAS, FIAGES, DNB certified' },
+                  { icon: BadgeCheck, text: 'NMC Registered doctors — FMAS, FIAGES, FALS, DNB certified' },
                   { icon: Shield,     text: 'Affordable consultation & surgery charges' },
                   { icon: Clock,      text: 'Quick appointment confirmation via WhatsApp' },
                   { icon: MapPin,     text: '5 convenient clinic locations across the region' },
@@ -648,7 +648,7 @@ export default function HomePage() {
             </motion.h1>
 
             <motion.p variants={fadeUp} className="text-primary-950 text-xl font-semibold mb-2">
-              Expert Digestive Care, Close to Home
+              Specialist Gastroenterology, Laparoscopic Surgery &amp; Digestive Care in Shahjahanpur
             </motion.p>
 
             <motion.p variants={fadeUp} className="text-lg sm:text-2xl lg:text-3xl font-display text-white/90 italic mb-8">
@@ -839,9 +839,12 @@ export default function HomePage() {
               {/* Name & Title */}
               <motion.div variants={fadeUp} className="mt-4 mb-2">
                 <h2 className="font-display text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white leading-tight">
-                  We Have <span className="text-primary-500">Expert Gastro</span> &<br />
+                  Meet <span className="text-primary-500">Dr. Akash</span> &amp; Our<br />
                   <span className="gradient-text">Laparoscopic Surgeons</span>
                 </h2>
+                <p className="text-sm text-gray-600 dark:text-gray-300 mt-2">
+                  Consultant Gastrointestinal and Advanced Laparoscopic Surgeon serving patients across 5 clinics in the Shahjahanpur region.
+                </p>
               </motion.div>
 
               {/* Credentials row */}
@@ -894,6 +897,9 @@ export default function HomePage() {
               <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
                 <Link to="/appointment#appointment-form" className="btn-primary inline-flex items-center gap-2">
                   <Calendar className="w-4 h-4" /> Book Appointment
+                </Link>
+                <Link to="/doctor" className="btn-outline inline-flex items-center gap-2">
+                  Doctor Profile <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a href={`tel:${doctorInfo.phone}`} className="btn-outline inline-flex items-center gap-2">
                   <Phone className="w-4 h-4" /> {doctorInfo.phone}
@@ -1165,7 +1171,11 @@ export default function HomePage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-8 sm:mb-12">
             <span className="section-tag"><BookOpen className="w-4 h-4" /> Health Education</span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Learn About Your Gut Health</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">Educational resources from Gastro Clinic 27 to help you understand digestive health better.</p>
+            <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+              Educational resources from Gastro Clinic 27 to help you understand digestive health,{' '}
+              <Link to="/services#ibs-and-colitis" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">IBS management</Link>, and{' '}
+              <Link to="/contact" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">patient FAQs</Link>.
+            </p>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

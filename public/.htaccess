@@ -96,6 +96,7 @@ Options -Indexes
   AddType text/css .css
   AddType application/json .json
   AddType application/xml .xml
+  AddType text/markdown .md
 </IfModule>
 
 # ----------------------------------------------------------------------
@@ -124,8 +125,12 @@ Options -Indexes
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 
-  # Sitemap and robots
-  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
+  # Sitemap, robots, and LLM context files
+  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt|llms-full\.txt)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.md$">
     Header set Cache-Control "public, max-age=86400, must-revalidate"
   </FilesMatch>
 

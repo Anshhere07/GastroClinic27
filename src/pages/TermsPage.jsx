@@ -72,7 +72,7 @@ export default function TermsPage() {
 
           <Section title="8. Contact">
             <p>For any questions about these terms, contact us at{' '}
-              <a href="mailto:admingastroclinic27@gmail.com" className="text-primary-600 dark:text-primary-400 hover:underline">admingastroclinic27@gmail.com</a>.
+              <a href="mailto:admin@gastroclinic27.com" className="text-primary-600 dark:text-primary-400 hover:underline">admin@gastroclinic27.com</a>.
             </p>
           </Section>
         </motion.div>

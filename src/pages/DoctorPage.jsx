@@ -188,9 +188,9 @@ export default function DoctorPage() {
 
                   {/* Doctor Card Footer */}
                   <div className="p-6 bg-white dark:bg-primary-950/90 border-t border-gray-100 dark:border-primary-900">
-                    <h2 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-1">
+                    <p className="font-display text-xl font-bold text-gray-900 dark:text-white mb-1">
                       Dr. Akash
-                    </h2>
+                    </p>
                     <p className="text-sm font-semibold text-primary-600 dark:text-primary-400 mb-4">
                       Gastroenterology & Laparoscopic Surgery
                     </p>
@@ -216,7 +216,7 @@ export default function DoctorPage() {
                 <div className="grid grid-cols-2 gap-3 mt-4">
                   <div className="bg-primary-50 dark:bg-primary-900/40 border border-primary-100 dark:border-primary-800 rounded-xl p-3.5 text-center">
                     <p className="font-display text-2xl font-bold text-primary-700 dark:text-primary-300">7+ Years</p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">Clinical Service</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">Clinic Network Since 2019</p>
                   </div>
                   <div className="bg-accent-50 dark:bg-accent-950/40 border border-accent-100 dark:border-accent-900 rounded-xl p-3.5 text-center">
                     <p className="font-display text-2xl font-bold text-accent-700 dark:text-accent-300">50,000+</p>
@@ -239,13 +239,17 @@ export default function DoctorPage() {
                   <Award className="w-4 h-4" /> Professional Profile
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-4 leading-tight">
-                  Bringing Advanced Laparoscopy & Digestive Care to Shahjahanpur
+                  Who Is Dr. Akash &amp; What Does He Treat?
                 </h2>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base mb-4">
-                  Dr. Akash is a seasoned general and minimal access gastrointestinal surgeon practicing at Gastro Clinic 27. With extensive surgical training and post-graduate qualifications including MS, DNB, FMAS, FIAGES, and FALS, Dr. Akash provides modern, evidence-based surgical and medical treatments for acute and chronic digestive conditions.
+                  Dr. Akash is a Consultant Gastrointestinal and Advanced Laparoscopic Surgeon at Gastro Clinic 27, holding MBBS, MS (General Surgery), DNB, FMAS, FIAGES, and FALS qualifications and registered with the National Medical Commission (NMC). He evaluates and treats gallbladder stones, inguinal and abdominal hernias, appendicitis, piles (hemorrhoids), anal fissures, fistulas, IBS, colitis, and liver or pancreatic disorders across{' '}
+                  <Link to="/clinics" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">5 clinics in the Shahjahanpur region</Link>.
                 </p>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base">
-                  Prior to expanding specialist gastro services locally, patients across Shahjahanpur district had to travel extensive distances to major urban centers for laparoscopic procedures and specialized digestive healthcare. Dr. Akash and the surgical team at Gastro Clinic 27 established a dedicated five-clinic network to deliver these advanced clinical services close to home at honest, affordable rates.
+                  Whether a patient needs dietary and medical management or keyhole laparoscopic surgery, treatment options are decided only after an in-person clinical evaluation. Explore our{' '}
+                  <Link to="/services" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">gastroenterology and surgical services</Link>{' '}
+                  or review common{' '}
+                  <Link to="/contact" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">patient FAQs</Link>.
                 </p>
               </div>
 

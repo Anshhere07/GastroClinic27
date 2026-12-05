@@ -9,9 +9,13 @@ const fadeUp = {
 };
 
 const serviceLinkMap = {
+  'Gastro & Laparoscopic Care': '/services#laparoscopic-surgery',
+  'Gastroenterology Consultation': '/services',
+  'Digestive Diagnosis': '/services',
+  'OPD Consultation': '/doctor',
+  'Acidity & Gastro Care': '/services',
   'Gallbladder Surgery': '/services#gallbladder-stone',
   'Piles Treatment': '/services#piles-and-fissure',
-  'Digestive Diagnosis': '/services',
   'Liver Disorder': '/services#liver-and-pancreas',
   'IBS Management': '/services#ibs-and-colitis',
   'Hernia Surgery': '/services#hernia-surgery',
@@ -104,7 +108,7 @@ export default function TestimonialsPage() {
                     {t.name.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-800 dark:text-white text-sm">{t.name}, {t.age}</p>
+                    <p className="font-semibold text-gray-800 dark:text-white text-sm">{t.age ? `${t.name}, ${t.age}` : t.name}</p>
                     <p className="text-xs text-gray-400">
                       {locationClinicMap[t.location] ? (
                         <Link to={`/clinics#${locationClinicMap[t.location]}`} className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">

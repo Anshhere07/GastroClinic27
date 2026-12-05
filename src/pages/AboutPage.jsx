@@ -28,7 +28,7 @@ const whyUs = [
   {
     icon: Shield,
     title: 'Expert, Certified Surgeons',
-    desc: 'Our associated doctors hold advanced qualifications — FMAS, FIAGES, DNB — and are registered with the National Medical Commission (NMC) for your complete assurance.',
+    desc: 'Our associated doctors hold advanced qualifications — FMAS, FIAGES, FALS, DNB — and are registered with the National Medical Commission (NMC) for your complete assurance.',
     color: 'bg-blue-100 dark:bg-blue-950/40 text-blue-600',
   },
   {
@@ -177,7 +177,11 @@ export default function AboutPage() {
                 What started as a single clinic in Shahjahanpur has grown into a five-location network, touching the lives of over 50,000 patients across Shahabad, Tilhar, Nigohi, and Powayan. Our patient-first approach means that no one is turned away due to cost — we have always believed that quality healthcare is a right, not a privilege.
               </p>
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
-                Our doctors bring the same level of expertise you would expect from a major Delhi hospital — right here in Shahjahanpur. Whether it's laparoscopic surgery, managing a chronic digestive condition, or any other gastro concern, every patient receives the same dedication, precision, and care.
+                Led by{' '}
+                <Link to="/doctor" className="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Dr. Akash</Link>{' '}
+                (MBBS, MS, DNB, FMAS, FIAGES, FALS), our surgical and clinical team delivers specialist gastroenterology care right here in Shahjahanpur — whether for{' '}
+                <Link to="/services#laparoscopic-surgery" className="text-primary-600 dark:text-primary-400 hover:underline">laparoscopic surgery</Link>,{' '}
+                <Link to="/services#ibs-and-colitis" className="text-primary-600 dark:text-primary-400 hover:underline">chronic digestive conditions</Link>, or liver and biliary evaluation.
               </p>
 
               {/* Areas of Expertise */}

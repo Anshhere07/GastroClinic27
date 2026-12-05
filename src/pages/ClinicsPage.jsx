@@ -49,7 +49,7 @@ export default function ClinicsPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-xs font-medium bg-white/20 rounded-full px-3 py-1">Clinic {clinic.id}</span>
-                      <h3 className="font-display text-xl font-bold mt-3 mb-1">{clinic.name}</h3>
+                      <h2 className="font-display text-xl font-bold mt-3 mb-1">{clinic.name}</h2>
                       <p className="text-white/80 text-sm">{clinic.area}</p>
                     </div>
                     <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
@@ -145,7 +145,8 @@ export default function ClinicsPage() {
               Book Your Appointment Today
             </h2>
             <p className="text-gray-500 dark:text-gray-400 mb-8">
-              Call your nearest clinic directly or walk in during OPD hours. Phone numbers are listed on each clinic card above.
+              Call your nearest clinic directly, view{' '}
+              <Link to="/doctor" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">Dr. Akash's profile</Link>, or book your OPD slot online.
             </p>
             <Link to="/appointment#appointment-form" className="btn-primary inline-flex items-center gap-2">
               <Calendar className="w-5 h-5" /> Book Online Consultation
