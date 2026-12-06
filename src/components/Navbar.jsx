@@ -63,26 +63,25 @@ export default function Navbar() {
     className="w-full h-full object-contain"
     width="80"
     height="80"
-    fetchPriority="high"
     decoding="async"
   />
 </div>
 
               <div>
-                <p className="font-display font-bold text-gray-900 dark:text-white text-sm lg:text-base leading-tight">
+                <p className="font-display font-bold text-gray-900 dark:text-white text-sm lg:text-base leading-tight whitespace-nowrap">
                   Gastro Clinic 27
                 </p>
-                <p className="text-xs text-primary-600 dark:text-primary-400 font-medium">Expert Digestive Care</p>
+                <p className="text-xs text-primary-600 dark:text-primary-400 font-medium whitespace-nowrap">Expert Digestive Care</p>
               </div>
             </Link>
 
             {/* Desktop Nav Links */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`px-2.5 xl:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                     location.pathname === link.path
                       ? 'bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-400'
                       : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800'
@@ -94,10 +93,10 @@ export default function Navbar() {
             </div>
 
             {/* Right Side Actions */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2 xl:gap-3">
               <a
                 href={`tel:${doctorInfo.phone}`}
-                className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                className="hidden xl:flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4" />
                 <span className="font-medium">{doctorInfo.phone}</span>
@@ -111,7 +110,7 @@ export default function Navbar() {
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
 
-              <Link to="/appointment#appointment-form" className="btn-primary text-sm py-2.5">
+              <Link to="/appointment#appointment-form" className="btn-primary text-sm py-2.5 whitespace-nowrap">
                 Book Appointment
               </Link>
             </div>

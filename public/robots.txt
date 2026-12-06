@@ -2,6 +2,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gastroclinic27.com/sitemap.xml
-# LLMs: https://gastroclinic27.com/llms.txt
-# LLMs-Full: https://gastroclinic27.com/llms-full.txt
+Sitemap: https://www.gastroclinic27.com/sitemap.xml
+# LLMs: https://www.gastroclinic27.com/llms.txt
+# LLMs-Full: https://www.gastroclinic27.com/llms-full.txt

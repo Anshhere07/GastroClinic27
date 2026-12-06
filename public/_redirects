@@ -1,7 +1,7 @@
-# Force direct canonical domain (prevents multi-hop redirect chains on Netlify / Cloudflare Pages)
-http://www.gastroclinic27.com/*   https://gastroclinic27.com/:splat   301!
-https://www.gastroclinic27.com/*  https://gastroclinic27.com/:splat   301!
-http://gastroclinic27.com/*       https://gastroclinic27.com/:splat   301!
+# Force direct canonical domain (aligned with www.gastroclinic27.com)
+http://www.gastroclinic27.com/*   https://www.gastroclinic27.com/:splat   301!
+http://gastroclinic27.com/*       https://www.gastroclinic27.com/:splat   301!
+https://gastroclinic27.com/*      https://www.gastroclinic27.com/:splat   301!
 
 # Redirect /index.html and /home to canonical root /
 /index.html                       /                                   301!

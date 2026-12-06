@@ -2,7 +2,7 @@
 
 > Verified patient recovery stories from patients treated for gallbladder surgery, piles, hernia, liver care, and IBS at Gastro Clinic 27.
 
-- **Canonical URL:** https://gastroclinic27.com/testimonials
+- **Canonical URL:** https://www.gastroclinic27.com/testimonials
 - **Summary Stats:** 4.9 / 5 Average Rating · 98% Would Recommend · 50,000+ Patients Treated
 
 ## Patient Reviews

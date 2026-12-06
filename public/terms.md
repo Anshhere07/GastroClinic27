@@ -2,7 +2,7 @@
 
 > Terms governing website use, online appointment requests, non-emergency notice, and jurisdiction for Gastro Clinic 27.
 
-- **Canonical URL:** https://gastroclinic27.com/terms
+- **Canonical URL:** https://www.gastroclinic27.com/terms
 - **Last Updated:** June 2026
 - **Contact:** admin@gastroclinic27.com | +91 7007311392
 

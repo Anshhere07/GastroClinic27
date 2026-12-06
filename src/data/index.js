@@ -16,9 +16,9 @@ export const doctorInfo = {
   tagline: "Better Digestion, Better Life",
   taglineHindi: "स्वस्थ पाचन, बेहतर जीवन",
 
-  bio: "Gastro Clinic 27 is a trusted network of specialist gastroenterology clinics serving the people of Shahjahanpur and surrounding districts since 2019. Our team of NMC-registered doctors brings advanced qualifications including FMAS, FIAGES, and DNB — delivering expert laparoscopic surgery and comprehensive digestive health care at rates accessible to everyone, right in their hometown.",
+  bio: "Gastro Clinic 27 is a trusted network of specialist gastroenterology clinics led by Dr. Akash, serving the people of Shahjahanpur and surrounding districts since 2019. Holding MBBS, MS, DNB, FMAS, FIAGES, and FALS qualifications and registered with the National Medical Commission (NMC), Dr. Akash and the clinic team deliver laparoscopic surgery and comprehensive digestive health care at accessible rates right in their hometown.",
 
-  shortBio: "Trusted gastro care across 5 locations in Shahjahanpur region. Expert, NMC-registered surgeons. Affordable rates. Accessible to all.",
+  shortBio: "Trusted gastro care across 5 locations in Shahjahanpur region, led by Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS), NMC-registered surgical specialist.",
 
   stats: {
     experience: 7,
@@ -80,19 +80,19 @@ export const clinicMilestones = [
     year: "2026",
     title: "50,000+ Patients Served",
     institution: "Gastro Clinic 27 Network",
-    desc: "Crossed the 50,000 patients treated milestone — cementing our position as the region's most trusted gastro network.",
+    desc: "Crossed the 50,000 patients treated milestone — expanding access to specialist digestive and laparoscopic care across the region.",
   },
 ];
 
 // Team credentials — held by clinic-associated doctors (not attributed to a named individual)
 export const clinicCredentials = [
-  "All associated doctors are registered with the National Medical Commission (NMC)",
-  "Our surgeons hold FMAS – Fellowship in Minimal Access Surgery",
+  "Led by Dr. Akash, registered with the National Medical Commission (NMC)",
+  "FMAS – Fellowship in Minimal Access Surgery",
   "FIAGES – Fellow of the Indian Association of Gastrointestinal Endo Surgeons",
   "FALS – Fellowship in Advanced Laparoscopic Surgery (IAGES)",
   "DNB – National Board of Examinations, India",
-  "MS (Surgery) – Prestigious Government Medical Colleges",
-  "Advanced Laparoscopic & Therapeutic Endoscopy trained specialists",
+  "MS (General Surgery) – Government Medical College",
+  "Laparoscopic & Minimal Access Surgery clinical specialization",
   "Member – Indian Medical Association (IMA)",
 ];
 
@@ -117,7 +117,7 @@ export const clinics = [
     mapUrl: "https://maps.google.com/?q=Shahjahanpur+UP",
     mapEmbed: "https://maps.google.com/maps?q=Shahjahanpur,Uttar+Pradesh,India&output=embed",
     color: "from-blue-500 to-primary-600",
-    facilities: ["Endoscopy", "Laparoscopy", "OPD", "Consultation"],
+    facilities: ["Endoscopy (Coming Soon)", "Laparoscopy", "OPD", "Consultation"],
   },
   {
     id: 2,
@@ -190,7 +190,7 @@ export const services = [
     description: "GI endoscopy and colonoscopy use a thin flexible camera to examine the upper digestive tract and colon for ulcers, bleeding, or polyps; this service is upcoming at Gastro Clinic 27.",
     icon: "Activity",
     color: "bg-blue-50 dark:bg-blue-950/30 text-blue-600",
-    features: ["Upper GI Endoscopy (Coming Soon)", "Colonoscopy (Coming Soon)", "Biopsy", "Polypectomy"],
+    features: ["Upper GI Endoscopy (Coming Soon)", "Colonoscopy (Coming Soon)", "Biopsy (Coming Soon)", "Polypectomy (Coming Soon)"],
   },
   {
     id: 2,
@@ -198,7 +198,7 @@ export const services = [
     description: "Laparoscopic (keyhole) surgery uses small abdominal incisions to treat gallbladder stones, appendicitis, and hernias, evaluated individually for suitability.",
     icon: "Stethoscope",
     color: "bg-green-50 dark:bg-green-950/30 text-green-600",
-    features: ["Cholecystectomy", "Appendectomy", "Hernia Repair", "Minimal Scarring"],
+    features: ["Cholecystectomy", "Appendectomy", "Hernia Repair", "Small Keyhole Incisions"],
   },
   {
     id: 3,
@@ -206,7 +206,7 @@ export const services = [
     description: "Gallbladder stone care combines ultrasound (USG) evaluation, diet guidance, and laparoscopic removal (cholecystectomy) when clinically indicated.",
     icon: "Shield",
     color: "bg-yellow-50 dark:bg-yellow-950/30 text-yellow-600",
-    features: ["USG Diagnosis", "Laparoscopic Removal", "Diet Counseling", "Follow-up Care"],
+    features: ["Ultrasound (USG) Diagnosis", "Laparoscopic Removal", "Diet Counseling", "Follow-up Care"],
   },
   {
     id: 4,
@@ -230,7 +230,7 @@ export const services = [
     description: "Clinical evaluation and treatment for fatty liver, jaundice, hepatitis, cirrhosis, and pancreatitis using liver function tests (LFT), ultrasound, and specialist referrals.",
     icon: "Users",
     color: "bg-orange-50 dark:bg-orange-950/30 text-orange-600",
-    features: ["LFT Analysis", "Liver USG", "Pancreatitis Care", "Jaundice Treatment"],
+    features: ["Liver Function Test (LFT)", "Liver Ultrasound (USG)", "Pancreatitis Care", "Jaundice Treatment"],
   },
   {
     id: 7,
@@ -238,7 +238,7 @@ export const services = [
     description: "Surgical repair of inguinal, umbilical, and incisional hernias with mesh using laparoscopic or open techniques selected after clinical examination.",
     icon: "Syringe",
     color: "bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600",
-    features: ["Laparoscopic Repair", "Mesh Hernioplasty", "Day Surgery Option", "Low Recurrence"],
+    features: ["Laparoscopic Repair", "Mesh Hernioplasty", "Day Surgery Option", "Post-op Follow-up"],
   },
 ];
 
@@ -309,12 +309,12 @@ export const faqs = [
   },
   {
     q: "Who is the doctor at Gastro Clinic 27, and what are his qualifications?",
-    a: "Dr. Akash is the Consultant Gastrointestinal and Advanced Laparoscopic Surgeon at Gastro Clinic 27. He holds MBBS, MS (General Surgery), DNB, FMAS, FIAGES, and FALS qualifications and is registered with the National Medical Commission (NMC).",
+    a: "Dr. Akash is the Consultant Gastrointestinal and Advanced Laparoscopic Surgeon at Gastro Clinic 27. He holds MBBS, MS (General Surgery), DNB, FMAS, FIAGES, and FALS qualifications, is registered with the National Medical Commission (NMC), and is a member of the Indian Medical Association (IMA).",
     link: { to: "/doctor", label: "View Dr. Akash's profile" },
   },
   {
     q: "When should I consult a gastroenterologist or GI surgeon?",
-    a: "You should schedule an OPD evaluation if you experience persistent abdominal pain, recurring acidity or ulcers, diagnosed gallbladder stones, hernia swelling, bleeding or pain from piles or fissures, jaundice, fatty liver, or ongoing bowel changes such as IBS.",
+    a: "You should schedule an outpatient (OPD) evaluation if you experience persistent abdominal pain, recurring acidity or ulcers, diagnosed gallbladder stones, hernia swelling, bleeding or pain from piles or fissures, jaundice, fatty liver, or ongoing bowel changes such as IBS.",
     link: { to: "/services", label: "Explore services" },
   },
   {
@@ -324,18 +324,18 @@ export const faqs = [
   },
   {
     q: "What conditions are treated with laparoscopic (keyhole) surgery?",
-    a: "Our NMC-registered surgical team performs laparoscopic surgery for gallbladder stones (cholecystectomy), appendicitis (appendectomy), and inguinal, umbilical, or incisional hernias. Final surgical suitability is decided after clinical evaluation.",
-    link: { to: "/services#laparoscopic-surgery", label: "Laparoscopic surgery details" },
+    a: "Dr. Akash evaluates and performs laparoscopic surgery at Gastro Clinic 27 for symptomatic gallbladder stones (cholecystectomy), appendicitis (appendectomy), and inguinal, umbilical, or incisional hernias. Final surgical suitability is decided after clinical evaluation.",
+    link: { to: "/laparoscopic-surgery", label: "Laparoscopic surgery details" },
   },
   {
     q: "How is laparoscopic surgery different from open surgery?",
     a: "Laparoscopic surgery uses small keyhole incisions with a camera and specialized instruments rather than a single larger abdominal incision. Whether a laparoscopic or open approach (such as for hernia repair) is more appropriate depends on each patient's clinical examination and medical history.",
-    link: { to: "/services#hernia-surgery", label: "Hernia & surgical options" },
+    link: { to: "/laparoscopic-surgery#hernia-repair", label: "Hernia & surgical options" },
   },
   {
     q: "When is surgery recommended for gallbladder stones?",
-    a: "Gallbladder stones are assessed using ultrasound (USG) findings and your symptoms during an OPD consultation. When surgery is clinically indicated, laparoscopic removal of the gallbladder (cholecystectomy) is discussed along with dietary counseling and follow-up care.",
-    link: { to: "/services#gallbladder-stone", label: "Gallbladder stone care" },
+    a: "Gallbladder stones are assessed using ultrasound (USG) findings and your symptoms during an OPD consultation. When stones trigger recurrent biliary pain or inflammation, laparoscopic removal of the gallbladder (cholecystectomy) is discussed along with dietary counseling and follow-up care.",
+    link: { to: "/laparoscopic-surgery#gallbladder-stone", label: "Gallbladder stone surgery" },
   },
   {
     q: "How are piles, anal fissure, and fistula treated?",

@@ -2,7 +2,7 @@
 
 > Privacy policy governing patient contact details, health information, Web3Forms HTTPS submissions, and browser storage on Gastro Clinic 27.
 
-- **Canonical URL:** https://gastroclinic27.com/privacy
+- **Canonical URL:** https://www.gastroclinic27.com/privacy
 - **Last Updated:** June 2026
 - **Privacy Contact:** admin@gastroclinic27.com | +91 7007311392
 

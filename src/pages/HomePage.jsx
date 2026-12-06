@@ -22,7 +22,7 @@ const SERVICE_SLUG_MAP = {
 };
 
 const SPECIALTY_LINK_MAP = {
-  'Laparoscopic Surgery': '/services#laparoscopic-surgery',
+  'Laparoscopic Surgery': '/laparoscopic-surgery',
   'GI Endoscopy & Colonoscopy (Coming Soon)': '/services#endoscopy',
   'Gallbladder Stone Treatment': '/services#gallbladder-stone',
   'Hernia & Appendix Surgery': '/services#hernia-surgery',
@@ -128,7 +128,7 @@ const educationResources = [
   {
     img: '/images/digestive-system.webp',
     title: 'Digestive System Anatomy',
-    desc: 'Complete anatomy of the gastrointestinal tract explained',
+    desc: 'Educational overview of the gastrointestinal tract — esophagus, stomach, liver, gallbladder, pancreas, small intestine, and colon.',
     tag: 'Education',
     width: 843,
     height: 1264,
@@ -136,15 +136,15 @@ const educationResources = [
   {
     img: '/images/bristol-chart.webp',
     title: 'Bristol Stool Chart',
-    desc: 'Understand what your stool says about your gut health',
-    tag: 'Diagnosis',
+    desc: 'Visual reference showing stool Types 1–7 to help patients describe bowel patterns during a doctor consultation (not a standalone diagnosis).',
+    tag: 'Patient Guide',
     width: 522,
     height: 714,
   },
   {
     img: '/images/ibs-diet.webp',
     title: 'IBS Diet Guide',
-    desc: 'What to eat and avoid if you have Irritable Bowel Syndrome',
+    desc: 'General dietary awareness on foods commonly tolerated or triggering for Irritable Bowel Syndrome (IBS); individualized plans are advised in OPD.',
     tag: 'Nutrition',
     width: 1198,
     height: 1600,
@@ -152,7 +152,7 @@ const educationResources = [
   {
     img: '/images/rda-macro.webp',
     title: 'Macro Nutrients RDA',
-    desc: 'Recommended daily allowance of carbs, protein, fat & more',
+    desc: 'Recommended Dietary Allowance (RDA) overview for carbohydrates, proteins, fats, and dietary fiber for everyday gut and metabolic health.',
     tag: 'Nutrition',
     width: 1536,
     height: 1024,
@@ -160,7 +160,7 @@ const educationResources = [
   {
     img: '/images/rda-micro.webp',
     title: 'Trace & Micro Nutrients',
-    desc: 'Daily requirements of vitamins, minerals & micronutrients',
+    desc: 'General reference for daily vitamin, mineral, and trace micronutrient requirements supporting digestive and overall wellness.',
     tag: 'Nutrition',
     width: 1536,
     height: 1024,
@@ -705,7 +705,6 @@ export default function HomePage() {
                   className="w-72 h-auto object-contain"
                   width="288"
                   height="288"
-                  fetchPriority="high"
                   decoding="async"
                 />
 
@@ -783,7 +782,7 @@ export default function HomePage() {
                 <div className="w-64 sm:w-72 lg:w-80 h-72 sm:h-80 lg:h-96 rounded-3xl overflow-hidden shadow-2xl ring-4 ring-white dark:ring-gray-800">
                   <img
                     src={doctorInfo.photo}
-                    alt="Expert Gastroenterologist"
+                    alt="Dr. Akash – Consultant Gastrointestinal and Laparoscopic Surgeon at Gastro Clinic 27"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
                     decoding="async"
@@ -917,7 +916,7 @@ export default function HomePage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-8 sm:mb-12">
             <span className="section-tag"><Stethoscope className="w-4 h-4" /> Our Services</span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Expert Gastro Care</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">From endoscopy and laparoscopic surgery to IBS management and liver care — all under one roof at affordable rates.</p>
+            <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">From diagnostic endoscopy guidance (procedures coming soon) and laparoscopic surgery to IBS management and liver care — all under one roof at affordable rates.</p>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -939,7 +938,10 @@ export default function HomePage() {
                   <ServiceIcon className="w-6 h-6" />
                 </div>
                 <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-2">
-                  <Link to={`/services#${SERVICE_SLUG_MAP[s.id] || ''}`} className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                  <Link
+                    to={s.id === 2 ? '/laparoscopic-surgery' : `/services#${SERVICE_SLUG_MAP[s.id] || ''}`}
+                    className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                  >
                     {s.title}
                   </Link>
                 </h3>
@@ -949,9 +951,12 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="flex flex-wrap justify-center gap-3 mt-10">
             <Link to="/services" className="btn-outline inline-flex items-center gap-2">
               View All Services <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/laparoscopic-surgery" className="btn-primary inline-flex items-center gap-2">
+              Laparoscopic Surgery Guide <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -992,7 +997,7 @@ export default function HomePage() {
                 50,000+ Lives <br /><span className="text-primary-950">Transformed</span>
               </h2>
               <p className="text-white/90 text-base leading-relaxed mb-5">
-                Gastro Clinic 27 has been the region's most trusted digestive care network since 2019 — bringing specialist-level care within reach of every family in Shahjahanpur.
+                Gastro Clinic 27 has served Shahjahanpur and surrounding districts since 2019 — bringing specialist digestive and laparoscopic care within reach of local families.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/appointment#appointment-form" className="inline-flex items-center gap-2 bg-white hover:bg-gray-100 text-primary-950 font-semibold px-6 py-3 rounded-xl transition-all shadow-lg shadow-black/20 hover:-translate-y-0.5">
@@ -1171,9 +1176,10 @@ export default function HomePage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-8 sm:mb-12">
             <span className="section-tag"><BookOpen className="w-4 h-4" /> Health Education</span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Learn About Your Gut Health</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
-              Educational resources from Gastro Clinic 27 to help you understand digestive health,{' '}
-              <Link to="/services#ibs-and-colitis" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">IBS management</Link>, and{' '}
+            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              General digestive health education charts from Gastro Clinic 27 for patient awareness (not a substitute for in-person diagnosis). Explore{' '}
+              <Link to="/services#ibs-and-colitis" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">IBS management</Link>{' '}
+              or read{' '}
               <Link to="/contact" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">patient FAQs</Link>.
             </p>
           </motion.div>

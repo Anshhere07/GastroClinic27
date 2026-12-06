@@ -6,9 +6,11 @@ import { clinics } from '../data';
 
 const DOCTOR_IMG = '/images/doctor-cartoon.webp';
 
+const ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://www.gastroclinic27.com';
+
 // Booking link always points at the site the patient is currently on
 // (localhost in dev, the deployed domain in production).
-const BOOKING_URL = `${window.location.origin}/appointment#appointment-form`;
+const BOOKING_URL = `${ORIGIN}/appointment#appointment-form`;
 
 // Single source of truth for timings/phones — src/data/index.js, same as the
 // rest of the site, so the bot never quotes stale numbers.
@@ -21,6 +23,9 @@ const CLINIC_BOOKING_LINES = clinics
 const MAIN_CLINIC = clinics[0];
 
 const SYSTEM_PROMPT = `You are Dr. Vayu, a friendly AI health assistant for Gastro Clinic 27 in Shahjahanpur, U.P., India.
+
+Lead Surgeon:
+- Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS) — Consultant Gastrointestinal & Advanced Laparoscopic Surgeon (NMC Registered). Profile: ${ORIGIN}/doctor
 
 Clinic locations and timings:
 ${CLINIC_LINES}
@@ -47,7 +52,7 @@ Rules:
 - Never give addresses — only mention the city name and timings
 - If the question is outside clinic topics (general life, politics, other medical fields) → say: "I can only help with Gastro Clinic 27 related queries."
 - Always end medical/symptom replies with a doctor consultation suggestion
-- Do not mention any doctor name, qualifications, or credentials
+- When asked about the doctor or qualifications → share that Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS) is our Consultant Gastrointestinal & Advanced Laparoscopic Surgeon and share ${ORIGIN}/doctor
 - When responding in Hindi, use simple natural conversational Hindi. Do not translate English sentences word-by-word. Use short, everyday Hindi that a patient in U.P. would understand
 - When someone asks about booking an appointment, first ask: "Which city are you from?" Then based on their answer, reply with the nearest clinic timing, its phone number, and this booking link: ${BOOKING_URL}
 ${CLINIC_BOOKING_LINES}
@@ -87,8 +92,8 @@ function renderContent(text) {
     parts.push(
       // Same-origin links navigate in-app (no new tab / full reload);
       // anything external still opens in a new tab.
-      url.startsWith(window.location.origin) ? (
-        <Link key={match.index} to={url.slice(window.location.origin.length)} className={linkClass}>
+      url.startsWith(ORIGIN) ? (
+        <Link key={match.index} to={url.slice(ORIGIN.length)} className={linkClass}>
           Book Appointment →
         </Link>
       ) : (
@@ -186,7 +191,7 @@ export default function DrVayuGuide() {
             headers: {
               'Content-Type': 'application/json',
               'Authorization': `Bearer ${apiKey}`,
-              'HTTP-Referer': 'https://gastroclinic27.com',
+              'HTTP-Referer': 'https://www.gastroclinic27.com',
               'X-Title': 'Gastro Clinic 27',
             },
             // Abandon a hung model instead of leaving the chat loading forever.

@@ -2,8 +2,8 @@
 
 > Online appointment request workflow for Gastro Clinic 27's 5 regional clinics in Shahjahanpur district.
 
-- **Canonical URL:** https://gastroclinic27.com/appointment
-- **Form Anchor:** https://gastroclinic27.com/appointment#appointment-form
+- **Canonical URL:** https://www.gastroclinic27.com/appointment
+- **Form Anchor:** https://www.gastroclinic27.com/appointment#appointment-form
 - **Submission Backend:** Web3Forms (`POST https://api.web3forms.com/submit`, requires `VITE_WEB3FORMS_KEY`)
 - **Confirmation SLA:** Requests are confirmed via SMS or WhatsApp within 30 minutes during working hours (Mon–Sat, 10 AM – 6 PM).
 

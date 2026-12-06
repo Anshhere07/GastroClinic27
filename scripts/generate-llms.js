@@ -12,12 +12,13 @@ import {
   testimonials,
   faqs,
 } from '../src/data/index.js';
+import { LAPAROSCOPIC_FAQS } from '../src/seo/routeMeta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
-export const SITE_URL = 'https://gastroclinic27.com';
+export const SITE_URL = 'https://www.gastroclinic27.com';
 
 const SERVICE_SLUGS = {
   1: 'endoscopy',
@@ -42,37 +43,38 @@ function buildLlmsIndex() {
 
 > Specialist gastroenterology, laparoscopic surgery, and digestive healthcare network across 5 clinic locations in the Shahjahanpur region, Uttar Pradesh, India (established ${doctorInfo.established}, ${doctorInfo.stats.patients.toLocaleString()}+ patients treated).
 
-Gastro Clinic 27 is a React + Vite Single Page Application (SPA). Because client-rendered routes return an HTML shell to non-JS HTTP clients, clean Markdown mirrors (\`.md\`) and a single-file full reference (\`/llms-full.txt\`) are provided at the site root for AI agents, coding assistants, and developer tools.
+Gastro Clinic 27 is a React + Vite website statically pre-rendered across all 12 routes at build time with embedded JSON-LD structured data, complemented by clean Markdown mirrors (\`.md\`) and a single-file full reference (\`/llms-full.txt\`) at the site root for AI agents, search systems, and developer tools.
 
 - Canonical Site: ${SITE_URL}/
 - Helpline / WhatsApp: ${doctorInfo.phone}
 - Email: ${doctorInfo.email}
-- Lead Surgeon: Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS)
+- Lead Surgeon: ${doctorInfo.leadSurgeon} (${doctorInfo.title}, NMC Registered, IMA Member)
 
 ## Core Pages
 
 - [Home](${SITE_URL}/index.html.md): Clinic overview, core specialties, quick appointment request form, patient education resources, and regional helpline ([HTML](${SITE_URL}/)).
 - [Doctor Profile — Dr. Akash](${SITE_URL}/doctor.md): Verified qualifications (MBBS, MS, DNB, FMAS, FIAGES, FALS), NMC registration, clinical focus areas, and 5-branch OPD schedule ([HTML](${SITE_URL}/doctor)).
-- [Specialist Services](${SITE_URL}/services.md): Detailed scope of laparoscopic surgery, gallbladder stone removal, hernia repair, proctology (piles/fissure/fistula), IBS/colitis, liver/pancreas care, and GI endoscopy ([HTML](${SITE_URL}/services)).
-- [Clinics & OPD Schedule](${SITE_URL}/clinics.md): Addresses, direct clinic phone numbers, OPD timings, facilities, and map links across Shahjahanpur, Nigohi, Shahabad, Tilhar, and Powayan ([HTML](${SITE_URL}/clinics)).
+- [Specialist Services](${SITE_URL}/services.md): Detailed scope of gastroenterology and digestive care, laparoscopic surgery overview, proctology (piles/fissure/fistula), IBS/colitis, liver/pancreas care, and diagnostic GI endoscopy status (Coming Soon) ([HTML](${SITE_URL}/services)).
+- [Laparoscopic Surgery in Shahjahanpur](${SITE_URL}/laparoscopic-surgery.md): Dedicated guide to minimally invasive gallbladder, hernia, and appendix surgery led by Dr. Akash ([HTML](${SITE_URL}/laparoscopic-surgery)).
+- [Clinics & OPD Schedule](${SITE_URL}/clinics.md): Regional clinic areas, direct phone numbers, OPD timings, facilities, and map links across Shahjahanpur, Nigohi, Shahabad, Tilhar, and Powayan ([HTML](${SITE_URL}/clinics)).
 - [Book an Appointment](${SITE_URL}/appointment.md): Clinic-specific OPD day validation, available consultation time slots, and Web3Forms booking payload structure ([HTML](${SITE_URL}/appointment)).
-- [About Gastro Clinic 27](${SITE_URL}/about.md): Founding story since 2019, clinic milestones, NMC/IMA credentials, and regional recognition awards ([HTML](${SITE_URL}/about)).
+- [About Gastro Clinic 27](${SITE_URL}/about.md): Founding story since 2019, clinic milestones, Lead Surgeon Dr. Akash & NMC/IMA credentials, and regional recognition awards ([HTML](${SITE_URL}/about)).
 - [Patient Testimonials](${SITE_URL}/testimonials.md): Patient recovery reviews mapped to services and clinic locations ([HTML](${SITE_URL}/testimonials)).
-- [Contact & FAQs](${SITE_URL}/contact.md): Helpline channels, contact form details, and 8 frequently asked patient questions ([HTML](${SITE_URL}/contact)).
+- [Contact & FAQs](${SITE_URL}/contact.md): Helpline channels, contact form details, and ${faqs.length} frequently asked patient questions ([HTML](${SITE_URL}/contact)).
 
 ## Complete Context & Reference
 
 - [Full Knowledge Base (llms-full.txt)](${SITE_URL}/llms-full.txt): Single-request Markdown bundle containing all clinic data, doctor profile, services, OPD schedules, FAQs, codebase architecture, route registry, and API/environment references.
-- [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical list of all 11 public HTML routes.
+- [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical list of all 12 public HTML routes.
 - [Robots Policy](${SITE_URL}/robots.txt): Crawler directives and sitemap location.
 
 ## Developer & Codebase Reference
 
 - **Framework & Build:** React 18.2, Vite 5, Tailwind CSS 3, React Router v6, Framer Motion, Lucide React.
-- **Routing & Metadata:** \`src/App.jsx\` defines all routes, \`UrlNormalizer\`, \`ScrollToTop\`, \`TitleUpdater\` (document title, meta description, canonical URL, OpenGraph, and JSON-LD \`#route-schema\`).
+- **Routing, SEO & Pre-Rendering:** \`src/App.jsx\` defines routes and client metadata synchronization; \`src/seo/routeMeta.js\` serves as the single source of truth for page titles, descriptions, \`LAPAROSCOPIC_FAQS\`, and JSON-LD; \`src/entry-server.jsx\` and \`scripts/prerender.js\` statically pre-render all 12 routes into \`dist/\`.
 - **Central Data Source:** \`src/data/index.js\` exports \`doctorInfo\`, \`clinics\`, \`clinicTimeSlots\`, \`services\`, \`testimonials\`, \`faqs\`, \`clinicMilestones\`, \`clinicCredentials\`, and \`clinicAchievements\`.
 - **Integrations & Env Vars:** Web3Forms (\`VITE_WEB3FORMS_KEY\` via \`src/lib/config.js\`) for appointment/contact forms; OpenRouter (\`VITE_OPENROUTER_API_KEY\` in \`src/components/DrVayuGuide.jsx\`) for the Dr. Vayu AI assistant.
-- **Build Automation:** \`npm run build\` runs \`scripts/generate-sitemap.js\` and \`scripts/generate-llms.js\` via \`prebuild\` before \`vite build\`.
+- **Build Automation:** \`npm run build\` runs \`scripts/generate-sitemap.js\` and \`scripts/generate-llms.js\` via \`prebuild\`, builds client + SSR Vite bundles, and runs \`scripts/prerender.js\`.
 
 ## Optional
 
@@ -104,8 +106,9 @@ function buildServicesMarkdown() {
   return services
     .map((s) => {
       const slug = SERVICE_SLUGS[s.id] || `service-${s.id}`;
+      const guideLine = s.id === 2 ? `\n- **Dedicated Hub Page:** ${SITE_URL}/laparoscopic-surgery` : '';
       return `### ${s.id}. ${s.title}
-- **Canonical Anchor:** \`${SITE_URL}/services#${slug}\`
+- **Canonical Anchor:** \`${SITE_URL}/services#${slug}\`${guideLine}
 - **Description:** ${s.description}
 - **Key Features:** ${s.features.join(', ')}`;
     })
@@ -139,6 +142,7 @@ ${doctorInfo.specialties.map((s) => `- ${s}`).join('\n')}
 - [Doctor Profile (Dr. Akash)](${SITE_URL}/doctor.md)
 - [All 5 Clinics & OPD Timings](${SITE_URL}/clinics.md)
 - [Medical Services](${SITE_URL}/services.md)
+- [Laparoscopic Surgery](${SITE_URL}/laparoscopic-surgery.md)
 - [Book an Appointment](${SITE_URL}/appointment.md)
 - [Contact & FAQs](${SITE_URL}/contact.md)
 `,
@@ -179,7 +183,7 @@ ${clinicMilestones.map((m) => `- **${m.year} — ${m.title}** (${m.institution})
 ## Verified Qualifications & Fellowships
 
 - **MBBS:** Bachelor of Medicine & Bachelor of Surgery
-- **MS:** Master of Surgery (General Surgery) — Prestigious Government Medical College
+- **MS:** Master of Surgery (General Surgery) — Government Medical College
 - **DNB:** Diplomate of National Board (General Surgery) — National Board of Examinations (NBE), India
 - **FMAS:** Fellowship in Minimal Access Surgery
 - **FIAGES:** Fellow of Indian Association of Gastrointestinal Endo Surgeons
@@ -188,12 +192,12 @@ ${clinicMilestones.map((m) => `- **${m.year} — ${m.title}** (${m.institution})
 
 ## Clinical Focus Areas
 
-- [Laparoscopic Gallbladder Surgery](${SITE_URL}/services#gallbladder-stone): Minimally invasive laparoscopic cholecystectomy for gallstones.
-- [Laparoscopic Hernia & Appendix Surgery](${SITE_URL}/services#hernia-surgery): Keyhole mesh repair for inguinal, umbilical, and incisional hernias and appendectomy.
-- [Piles, Fissure & Fistula Treatment](${SITE_URL}/services#piles-and-fissure): Modern proctology including minimally invasive therapies, rubber band ligation, and surgical repair.
-- [IBS & Chronic Digestive Disorder Management](${SITE_URL}/services#ibs-and-colitis): Evidence-based care for IBS, ulcerative colitis, Crohn's disease, constipation, and acidity.
-- [Liver, Gallbladder & Pancreatic Care](${SITE_URL}/services#liver-and-pancreas): Evaluation and treatment for fatty liver, jaundice, viral hepatitis, and pancreatitis.
-- [Diagnostic Endoscopy Guidance & Referral](${SITE_URL}/services#endoscopy): Clinical evaluation and pre-procedure counseling for upper GI endoscopy and colonoscopy.
+- [Laparoscopic Gallbladder Surgery](${SITE_URL}/laparoscopic-surgery#gallbladder-stone): Minimally invasive laparoscopic cholecystectomy evaluated for gallstones when clinically indicated.
+- [Laparoscopic Hernia & Appendix Surgery](${SITE_URL}/laparoscopic-surgery#hernia-repair): Keyhole mesh repair for inguinal, umbilical, and incisional hernias and laparoscopic appendectomy.
+- [Piles, Fissure & Fistula Treatment](${SITE_URL}/services#piles-and-fissure): Anorectal evaluation using dietary guidance, medication, rubber band ligation, or surgical repair when indicated.
+- [IBS & Chronic Digestive Disorder Management](${SITE_URL}/services#ibs-and-colitis): Evidence-based care for IBS, ulcerative colitis, Crohn's disease, constipation, and acid peptic disorders.
+- [Liver, Gallbladder & Pancreatic Care](${SITE_URL}/services#liver-and-pancreas): Clinical evaluation and treatment for fatty liver, jaundice, hepatitis, and pancreatitis.
+- [Diagnostic Endoscopy Guidance & Referral](${SITE_URL}/services#endoscopy): Clinical evaluation and external referral guidance for upper GI endoscopy and colonoscopy (on-site endoscopy is upcoming).
 
 ## Consultation Schedule Across 5 Clinics
 
@@ -221,6 +225,52 @@ ${buildClinicsMarkdown()}
 ## Services & Procedure Anchors
 
 ${buildServicesMarkdown()}
+`,
+
+    'laparoscopic-surgery.md': `# Laparoscopic Surgery in Shahjahanpur — Gastro Clinic 27
+
+> Minimally invasive (keyhole) laparoscopic surgery for gallbladder stones, abdominal wall hernias, and appendicitis led by ${doctorInfo.leadSurgeon}.
+
+- **Canonical URL:** ${SITE_URL}/laparoscopic-surgery
+- **Lead Surgeon & Clinical Reviewer:** ${doctorInfo.leadSurgeon} (${doctorInfo.title}, NMC Registered, IMA Member)
+- **Doctor Profile:** ${SITE_URL}/doctor
+- **OPD Centers:** Shahjahanpur, Nigohi, Shahabad, Tilhar, and Powayan (${SITE_URL}/clinics)
+
+## Verified Laparoscopic Procedures
+
+### 1. Laparoscopic Cholecystectomy (Gallbladder Stone Surgery)
+- **Anchor:** \`${SITE_URL}/laparoscopic-surgery#gallbladder-stone\`
+- **Indication & Evaluation:** Advised when gallstones cause symptomatic biliary colic or gallbladder inflammation (silent asymptomatic stones do not automatically require surgery). Evaluated via abdominal ultrasonography (USG), liver function tests (LFTs), and anaesthetic fitness; bile flows directly from liver to intestine after removal.
+
+### 2. Laparoscopic Hernia Repair
+- **Anchor:** \`${SITE_URL}/laparoscopic-surgery#hernia-repair\`
+- **Indication & Evaluation:** Adult abdominal wall hernias (inguinal, umbilical, incisional) do not heal without surgical evaluation. Discusses laparoscopic mesh repair versus open repair based on defect size, reducibility, and safety, with urgent review for any firm, painful, non-reducible bulge.
+
+### 3. Laparoscopic Appendectomy (Appendix Surgery)
+- **Anchor:** \`${SITE_URL}/laparoscopic-surgery#appendix-surgery\`
+- **Indication & Evaluation:** Urgent clinical evaluation, blood counts (CBC), and imaging for right lower quadrant pain, fever, nausea, or vomiting, with individualized surgical planning including open conversion if clinically safer.
+
+## Patient Preparation & Surgical Limitations
+- Performed normally under general anaesthesia; temporary abdominal bloating or mild shoulder-tip ache from CO2 gas may occur briefly early post-op.
+- Surgical suitability depends on in-person evaluation; prior abdominal scars, severe inflammation, or medical risk factors may require open surgery.
+- Recovery duration and observation stay vary per patient. Contact the surgical team promptly for worsening pain, persistent fever, vomiting, jaundice, or incision redness.
+
+## Clinical Scope vs. Medical Education References
+- **Clinic Services Provided:** Outpatient consultations and surgical care led by Dr. Akash (cholecystectomy, hernia repair, appendectomy, proctology, IBS/liver OPD care) across Shahjahanpur district; online education does not substitute for individual medical evaluation.
+- **Public Medical References (Non-Affiliated):**
+  - NIDDK (NIH) Gallstones: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones
+  - NHS Gallbladder Removal: https://www.nhs.uk/conditions/gallbladder-removal/
+  - NIDDK (NIH) Inguinal Hernia: https://www.niddk.nih.gov/health-information/digestive-diseases/inguinal-hernia
+  - MedlinePlus (NLM) Hernia: https://medlineplus.gov/hernia.html
+  - NIDDK (NIH) Appendicitis: https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis
+
+## Frequently Asked Questions
+
+${LAPAROSCOPIC_FAQS.map((f, idx) => `### ${idx + 1}. ${f.q}\n${f.a}`).join('\n\n')}
+
+## GI Endoscopy Note
+
+- Diagnostic GI Endoscopy & Colonoscopy procedures are marked **Coming Soon**; diagnostic guidance and referral counseling remain available in OPD.
 `,
 
     'appointment.md': `# Book an Appointment — Gastro Clinic 27
@@ -361,6 +411,10 @@ function buildLlmsFull() {
 
 ${buildServicesMarkdown()}
 
+### Laparoscopic Surgery Dedicated Hub (${SITE_URL}/laparoscopic-surgery)
+
+${pageFiles['laparoscopic-surgery.md']}
+
 ---
 
 ## 3. Clinic Locations, Timings & Booking Slots (${SITE_URL}/clinics)
@@ -421,6 +475,7 @@ ${testimonials.map((t) => `- **${t.name}** (${t.age ? `Age ${t.age}, ` : ''}${t.
 | \`/doctor\` | \`DoctorPage\` | \`MedicalWebPage\` | \`/doctor.md\` |
 | \`/clinics\` | \`ClinicsPage\` | \`MedicalWebPage\` | \`/clinics.md\` |
 | \`/services\` | \`ServicesPage\` | \`MedicalWebPage\` | \`/services.md\` |
+| \`/laparoscopic-surgery\` | \`LaparoscopicSurgeryPage\` | \`MedicalWebPage\` | \`/laparoscopic-surgery.md\` |
 | \`/appointment\` | \`AppointmentPage\` | \`MedicalWebPage\` | \`/appointment.md\` |
 | \`/testimonials\` | \`TestimonialsPage\` | \`WebPage\` | \`/testimonials.md\` |
 | \`/contact\` | \`ContactPage\` | \`ContactPage\` | \`/contact.md\` |
@@ -429,12 +484,14 @@ ${testimonials.map((t) => `- **${t.name}** (${t.age ? `Age ${t.age}, ` : ''}${t.
 | \`/disclaimer\` | \`DisclaimerPage\` | \`MedicalWebPage\` | \`/disclaimer.md\` |
 
 ### Key Source Modules
-- \`src/App.jsx\`: \`BrowserRouter\`, \`UrlNormalizer\`, \`ScrollToTop\`, \`TitleUpdater\` (dynamic \`document.title\`, \`meta[name="description"]\`, OpenGraph, canonical \`<link>\`, \`robots\`, and \`#route-schema\` JSON-LD), \`AnimatedRoutes\`.
+- \`src/App.jsx\`: \`BrowserRouter\`, \`AppShell\`, \`UrlNormalizer\`, \`ScrollToTop\`, \`TitleUpdater\`, \`AnimatedRoutes\`.
+- \`src/seo/routeMeta.js\`: Centralized \`SITE_URL\`, \`PAGE_METADATA\`, \`LAPAROSCOPIC_FAQS\`, \`PAGE_SCHEMA_CONFIG\`, and \`getRouteStructuredData\`.
+- \`src/entry-server.jsx\` & \`scripts/prerender.js\`: Build-time static HTML pre-rendering across all 12 routes into \`dist/\`.
 - \`src/data/index.js\`: Single source of truth for \`doctorInfo\`, \`clinics\`, \`clinicTimeSlots\`, \`services\`, \`testimonials\`, \`faqs\`, \`clinicMilestones\`, \`clinicCredentials\`, \`clinicAchievements\`.
 - \`src/lib/config.js\`: Exports \`WEB3FORMS_KEY\` from \`import.meta.env.VITE_WEB3FORMS_KEY\`.
-- \`src/hooks/useDarkMode.js\`: Persists \`dark\` class and \`localStorage.darkMode\`.
+- \`src/hooks/useDarkMode.js\`: Hydration-safe theme hook persisting \`dark\` class and \`localStorage.darkMode\`.
 - \`src/components/Navbar.jsx\`: Top OPD banner + sticky navigation (7 links: Home, About, Doctor, Clinics, Services, Testimonials, Contact) + dark mode toggle + mobile drawer.
-- \`src/components/Footer.jsx\`: Clinic quick links, service anchor links, helpline/email, social links, legal links.
+- \`src/components/Footer.jsx\`: Clinic quick links, service links (including \`/laparoscopic-surgery\`), helpline/email, social links, legal links.
 - \`src/components/DrVayuGuide.jsx\`: Floating AI chat assistant calling OpenRouter \`https://openrouter.ai/api/v1/chat/completions\` with failover across free models using \`VITE_OPENROUTER_API_KEY\`.
 - \`src/components/WhatsAppButton.jsx\`: Fixed WhatsApp quick-chat button targeting \`https://wa.me/${doctorInfo.whatsapp}\`.
 
@@ -443,10 +500,10 @@ ${testimonials.map((t) => `- **${t.name}** (${t.age ? `Age ${t.age}, ` : ''}${t.
 - \`VITE_OPENROUTER_API_KEY\`: OpenRouter API key used by \`DrVayuGuide\`.
 - \`npm run dev\`: Start Vite development server.
 - \`npm run prebuild\`: Runs \`scripts/generate-sitemap.js\` and \`scripts/generate-llms.js\`.
-- \`npm run build\`: Generates \`public/sitemap.xml\`, \`public/llms.txt\`, \`public/llms-full.txt\`, \`public/*.md\`, and builds \`dist/\` via Vite.
+- \`npm run build\`: Generates \`public/sitemap.xml\`, \`public/llms.txt\`, \`public/llms-full.txt\`, \`public/*.md\`, builds client + SSR bundles, and statically pre-renders all 12 routes in \`dist/\`.
 
 ### Hosting & SEO Configuration
-- \`vercel.json\`: Vite framework preset, \`dist\` output, SPA fallback rewrite (\`/(.*) -> /index.html\`), static asset cache headers, and UTF-8 headers for \`/llms.txt\`, \`/llms-full.txt\`, and \`/*.md\`.
+- \`vercel.json\`: Vite framework preset, \`dist\` output, \`cleanUrls: true\`, \`trailingSlash: false\`, SPA fallback rewrite (\`/(.*) -> /index.html\`), static asset cache headers, and UTF-8 headers for \`/llms.txt\`, \`/llms-full.txt\`, and \`/*.md\`.
 - \`index.html\`: Base metadata, Google Fonts (\`DM Sans\`, \`Playfair Display\`), \`MedicalOrganization\` & 5 \`MedicalClinic\` JSON-LD entities, and \`<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />\`.
 
 ---

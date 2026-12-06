@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Verified canonical production domain from index.html canonical link
-export const SITE_URL = 'https://gastroclinic27.com';
+// Canonical production domain aligned with live Vercel configuration (200 OK on www)
+export const SITE_URL = 'https://www.gastroclinic27.com';
 
 // Verified public canonical routes matching src/App.jsx
 export const ROUTES = [
@@ -15,6 +15,7 @@ export const ROUTES = [
   '/doctor',
   '/clinics',
   '/services',
+  '/laparoscopic-surgery',
   '/appointment',
   '/testimonials',
   '/contact',

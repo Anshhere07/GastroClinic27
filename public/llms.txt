@@ -2,40 +2,41 @@
 
 > Specialist gastroenterology, laparoscopic surgery, and digestive healthcare network across 5 clinic locations in the Shahjahanpur region, Uttar Pradesh, India (established 2019, 50,000+ patients treated).
 
-Gastro Clinic 27 is a React + Vite Single Page Application (SPA). Because client-rendered routes return an HTML shell to non-JS HTTP clients, clean Markdown mirrors (`.md`) and a single-file full reference (`/llms-full.txt`) are provided at the site root for AI agents, coding assistants, and developer tools.
+Gastro Clinic 27 is a React + Vite website statically pre-rendered across all 12 routes at build time with embedded JSON-LD structured data, complemented by clean Markdown mirrors (`.md`) and a single-file full reference (`/llms-full.txt`) at the site root for AI agents, search systems, and developer tools.
 
-- Canonical Site: https://gastroclinic27.com/
+- Canonical Site: https://www.gastroclinic27.com/
 - Helpline / WhatsApp: +91 7007311392
 - Email: admin@gastroclinic27.com
-- Lead Surgeon: Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS)
+- Lead Surgeon: Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS, NMC Registered, IMA Member)
 
 ## Core Pages
 
-- [Home](https://gastroclinic27.com/index.html.md): Clinic overview, core specialties, quick appointment request form, patient education resources, and regional helpline ([HTML](https://gastroclinic27.com/)).
-- [Doctor Profile — Dr. Akash](https://gastroclinic27.com/doctor.md): Verified qualifications (MBBS, MS, DNB, FMAS, FIAGES, FALS), NMC registration, clinical focus areas, and 5-branch OPD schedule ([HTML](https://gastroclinic27.com/doctor)).
-- [Specialist Services](https://gastroclinic27.com/services.md): Detailed scope of laparoscopic surgery, gallbladder stone removal, hernia repair, proctology (piles/fissure/fistula), IBS/colitis, liver/pancreas care, and GI endoscopy ([HTML](https://gastroclinic27.com/services)).
-- [Clinics & OPD Schedule](https://gastroclinic27.com/clinics.md): Addresses, direct clinic phone numbers, OPD timings, facilities, and map links across Shahjahanpur, Nigohi, Shahabad, Tilhar, and Powayan ([HTML](https://gastroclinic27.com/clinics)).
-- [Book an Appointment](https://gastroclinic27.com/appointment.md): Clinic-specific OPD day validation, available consultation time slots, and Web3Forms booking payload structure ([HTML](https://gastroclinic27.com/appointment)).
-- [About Gastro Clinic 27](https://gastroclinic27.com/about.md): Founding story since 2019, clinic milestones, NMC/IMA credentials, and regional recognition awards ([HTML](https://gastroclinic27.com/about)).
-- [Patient Testimonials](https://gastroclinic27.com/testimonials.md): Patient recovery reviews mapped to services and clinic locations ([HTML](https://gastroclinic27.com/testimonials)).
-- [Contact & FAQs](https://gastroclinic27.com/contact.md): Helpline channels, contact form details, and 8 frequently asked patient questions ([HTML](https://gastroclinic27.com/contact)).
+- [Home](https://www.gastroclinic27.com/index.html.md): Clinic overview, core specialties, quick appointment request form, patient education resources, and regional helpline ([HTML](https://www.gastroclinic27.com/)).
+- [Doctor Profile — Dr. Akash](https://www.gastroclinic27.com/doctor.md): Verified qualifications (MBBS, MS, DNB, FMAS, FIAGES, FALS), NMC registration, clinical focus areas, and 5-branch OPD schedule ([HTML](https://www.gastroclinic27.com/doctor)).
+- [Specialist Services](https://www.gastroclinic27.com/services.md): Detailed scope of gastroenterology and digestive care, laparoscopic surgery overview, proctology (piles/fissure/fistula), IBS/colitis, liver/pancreas care, and diagnostic GI endoscopy status (Coming Soon) ([HTML](https://www.gastroclinic27.com/services)).
+- [Laparoscopic Surgery in Shahjahanpur](https://www.gastroclinic27.com/laparoscopic-surgery.md): Dedicated guide to minimally invasive gallbladder, hernia, and appendix surgery led by Dr. Akash ([HTML](https://www.gastroclinic27.com/laparoscopic-surgery)).
+- [Clinics & OPD Schedule](https://www.gastroclinic27.com/clinics.md): Regional clinic areas, direct phone numbers, OPD timings, facilities, and map links across Shahjahanpur, Nigohi, Shahabad, Tilhar, and Powayan ([HTML](https://www.gastroclinic27.com/clinics)).
+- [Book an Appointment](https://www.gastroclinic27.com/appointment.md): Clinic-specific OPD day validation, available consultation time slots, and Web3Forms booking payload structure ([HTML](https://www.gastroclinic27.com/appointment)).
+- [About Gastro Clinic 27](https://www.gastroclinic27.com/about.md): Founding story since 2019, clinic milestones, Lead Surgeon Dr. Akash & NMC/IMA credentials, and regional recognition awards ([HTML](https://www.gastroclinic27.com/about)).
+- [Patient Testimonials](https://www.gastroclinic27.com/testimonials.md): Patient recovery reviews mapped to services and clinic locations ([HTML](https://www.gastroclinic27.com/testimonials)).
+- [Contact & FAQs](https://www.gastroclinic27.com/contact.md): Helpline channels, contact form details, and 15 frequently asked patient questions ([HTML](https://www.gastroclinic27.com/contact)).
 
 ## Complete Context & Reference
 
-- [Full Knowledge Base (llms-full.txt)](https://gastroclinic27.com/llms-full.txt): Single-request Markdown bundle containing all clinic data, doctor profile, services, OPD schedules, FAQs, codebase architecture, route registry, and API/environment references.
-- [XML Sitemap](https://gastroclinic27.com/sitemap.xml): Canonical list of all 11 public HTML routes.
-- [Robots Policy](https://gastroclinic27.com/robots.txt): Crawler directives and sitemap location.
+- [Full Knowledge Base (llms-full.txt)](https://www.gastroclinic27.com/llms-full.txt): Single-request Markdown bundle containing all clinic data, doctor profile, services, OPD schedules, FAQs, codebase architecture, route registry, and API/environment references.
+- [XML Sitemap](https://www.gastroclinic27.com/sitemap.xml): Canonical list of all 12 public HTML routes.
+- [Robots Policy](https://www.gastroclinic27.com/robots.txt): Crawler directives and sitemap location.
 
 ## Developer & Codebase Reference
 
 - **Framework & Build:** React 18.2, Vite 5, Tailwind CSS 3, React Router v6, Framer Motion, Lucide React.
-- **Routing & Metadata:** `src/App.jsx` defines all routes, `UrlNormalizer`, `ScrollToTop`, `TitleUpdater` (document title, meta description, canonical URL, OpenGraph, and JSON-LD `#route-schema`).
+- **Routing, SEO & Pre-Rendering:** `src/App.jsx` defines routes and client metadata synchronization; `src/seo/routeMeta.js` serves as the single source of truth for page titles, descriptions, `LAPAROSCOPIC_FAQS`, and JSON-LD; `src/entry-server.jsx` and `scripts/prerender.js` statically pre-render all 12 routes into `dist/`.
 - **Central Data Source:** `src/data/index.js` exports `doctorInfo`, `clinics`, `clinicTimeSlots`, `services`, `testimonials`, `faqs`, `clinicMilestones`, `clinicCredentials`, and `clinicAchievements`.
 - **Integrations & Env Vars:** Web3Forms (`VITE_WEB3FORMS_KEY` via `src/lib/config.js`) for appointment/contact forms; OpenRouter (`VITE_OPENROUTER_API_KEY` in `src/components/DrVayuGuide.jsx`) for the Dr. Vayu AI assistant.
-- **Build Automation:** `npm run build` runs `scripts/generate-sitemap.js` and `scripts/generate-llms.js` via `prebuild` before `vite build`.
+- **Build Automation:** `npm run build` runs `scripts/generate-sitemap.js` and `scripts/generate-llms.js` via `prebuild`, builds client + SSR Vite bundles, and runs `scripts/prerender.js`.
 
 ## Optional
 
-- [Privacy Policy](https://gastroclinic27.com/privacy.md): Patient data handling, Web3Forms HTTPS transmission, and localStorage dark-mode preference ([HTML](https://gastroclinic27.com/privacy)).
-- [Terms of Service](https://gastroclinic27.com/terms.md): Appointment confirmation policy, non-emergency notice, and governing law ([HTML](https://gastroclinic27.com/terms)).
-- [Medical Disclaimer](https://gastroclinic27.com/disclaimer.md): Informational-use disclaimer, no online doctor-patient relationship, and emergency guidance ([HTML](https://gastroclinic27.com/disclaimer)).
+- [Privacy Policy](https://www.gastroclinic27.com/privacy.md): Patient data handling, Web3Forms HTTPS transmission, and localStorage dark-mode preference ([HTML](https://www.gastroclinic27.com/privacy)).
+- [Terms of Service](https://www.gastroclinic27.com/terms.md): Appointment confirmation policy, non-emergency notice, and governing law ([HTML](https://www.gastroclinic27.com/terms)).
+- [Medical Disclaimer](https://www.gastroclinic27.com/disclaimer.md): Informational-use disclaimer, no online doctor-patient relationship, and emergency guidance ([HTML](https://www.gastroclinic27.com/disclaimer)).

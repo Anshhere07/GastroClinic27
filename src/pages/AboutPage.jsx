@@ -27,8 +27,8 @@ const whyUs = [
   },
   {
     icon: Shield,
-    title: 'Expert, Certified Surgeons',
-    desc: 'Our associated doctors hold advanced qualifications — FMAS, FIAGES, FALS, DNB — and are registered with the National Medical Commission (NMC) for your complete assurance.',
+    title: 'NMC-Registered Lead Surgeon',
+    desc: 'Surgical and digestive care is led by Dr. Akash (MBBS, MS, DNB, FMAS, FIAGES, FALS), registered with the National Medical Commission (NMC).',
     color: 'bg-blue-100 dark:bg-blue-950/40 text-blue-600',
   },
   {
@@ -57,10 +57,10 @@ const whyUs = [
   },
 ];
 const SPECIALTY_LINK_MAP = {
-  'Laparoscopic Surgery': '/services#laparoscopic-surgery',
+  'Laparoscopic Surgery': '/laparoscopic-surgery',
   'GI Endoscopy & Colonoscopy (Coming Soon)': '/services#endoscopy',
-  'Gallbladder Stone Treatment': '/services#gallbladder-stone',
-  'Hernia & Appendix Surgery': '/services#hernia-surgery',
+  'Gallbladder Stone Treatment': '/laparoscopic-surgery#gallbladder-stone',
+  'Hernia & Appendix Surgery': '/laparoscopic-surgery#hernia-repair',
   'Piles, Fissure & Fistula': '/services#piles-and-fissure',
   'Liver & Pancreas Disorders': '/services#liver-and-pancreas',
   'IBS & Colitis Management': '/services#ibs-and-colitis',
@@ -180,7 +180,7 @@ export default function AboutPage() {
                 Led by{' '}
                 <Link to="/doctor" className="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Dr. Akash</Link>{' '}
                 (MBBS, MS, DNB, FMAS, FIAGES, FALS), our surgical and clinical team delivers specialist gastroenterology care right here in Shahjahanpur — whether for{' '}
-                <Link to="/services#laparoscopic-surgery" className="text-primary-600 dark:text-primary-400 hover:underline">laparoscopic surgery</Link>,{' '}
+                <Link to="/laparoscopic-surgery" className="text-primary-600 dark:text-primary-400 hover:underline">laparoscopic surgery</Link>,{' '}
                 <Link to="/services#ibs-and-colitis" className="text-primary-600 dark:text-primary-400 hover:underline">chronic digestive conditions</Link>, or liver and biliary evaluation.
               </p>
 

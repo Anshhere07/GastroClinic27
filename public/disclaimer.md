@@ -2,7 +2,7 @@
 
 > Important medical disclaimer clarifying informational scope, absence of an online doctor-patient relationship, and emergency guidance.
 
-- **Canonical URL:** https://gastroclinic27.com/disclaimer
+- **Canonical URL:** https://www.gastroclinic27.com/disclaimer
 - **Medical Query Helpline:** +91 7007311392
 
 ## Summary

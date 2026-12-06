@@ -21,32 +21,32 @@ const qualifications = [
   {
     code: 'MBBS',
     title: 'Bachelor of Medicine & Bachelor of Surgery',
-    institution: 'Prestigious Medical College',
-    desc: 'Foundational medical education with rigorous clinical training across medical and surgical disciplines.',
+    institution: 'NMC-Recognized Medical College',
+    desc: 'Foundational medical education with clinical training across medical and surgical disciplines.',
   },
   {
     code: 'MS',
     title: 'Master of Surgery (General Surgery)',
-    institution: 'Prestigious Government Medical College',
-    desc: 'Postgraduate surgical residency with extensive hands-on expertise in open and emergency gastrointestinal procedures.',
+    institution: 'Government Medical College',
+    desc: 'Postgraduate surgical residency with hands-on training in open and emergency gastrointestinal procedures.',
   },
   {
     code: 'DNB',
     title: 'Diplomate of National Board (General Surgery)',
     institution: 'National Board of Examinations (NBE), India',
-    desc: 'National-level specialty certification attesting to advanced standard of surgical practice.',
+    desc: 'National-level specialty certification in general surgery.',
   },
   {
     code: 'FMAS',
     title: 'Fellowship in Minimal Access Surgery',
-    institution: 'Specialized Laparoscopic Training Institute',
-    desc: 'Advanced post-doctoral fellowship focused on laparoscopic keyhole surgery, faster recovery, and minimal scarring.',
+    institution: 'Minimal Access Surgery Training Institute',
+    desc: 'Post-graduate fellowship focused on laparoscopic keyhole surgical techniques.',
   },
   {
     code: 'FIAGES',
     title: 'Fellow of Indian Association of Gastrointestinal Endo Surgeons',
     institution: 'Indian Association of Gastrointestinal Endo Surgeons',
-    desc: 'Prestigious fellowship recognition for proficiency in endo-laparoscopic surgical methodologies.',
+    desc: 'Fellowship recognition for proficiency in endo-laparoscopic surgical methodologies.',
   },
   {
     code: 'FALS',
@@ -66,19 +66,19 @@ const qualifications = [
 const clinicalFocusAreas = [
   {
     title: 'Laparoscopic Gallbladder Surgery',
-    desc: 'Minimally invasive laparoscopic cholecystectomy for gallstones with minimal blood loss, minimal scarring, and quick return to routine activities.',
-    link: '/services#gallbladder-stone',
+    desc: 'Minimally invasive laparoscopic cholecystectomy evaluated for gallbladder stones when clinically indicated.',
+    link: '/laparoscopic-surgery#gallbladder-stone',
     badge: 'Minimally Invasive',
   },
   {
     title: 'Laparoscopic Hernia & Appendix Surgery',
     desc: 'Keyhole mesh repair for inguinal, umbilical, and incisional hernias along with acute and elective laparoscopic appendectomy.',
-    link: '/services#hernia-surgery',
+    link: '/laparoscopic-surgery#hernia-repair',
     badge: 'Laparoscopy',
   },
   {
     title: 'Piles, Fissure & Fistula Treatment',
-    desc: 'Compassionate and modern anorectal care employing minimally invasive therapies, rubber band ligation, and surgical repair for lasting relief.',
+    desc: 'Anorectal evaluation and care for piles (hemorrhoids), anal fissures, and fistulas using dietary guidance, medication, rubber band ligation, or surgical repair when clinically indicated.',
     link: '/services#piles-and-fissure',
     badge: 'Proctology',
   },
@@ -96,9 +96,9 @@ const clinicalFocusAreas = [
   },
   {
     title: 'Diagnostic Endoscopy Guidance & Referral',
-    desc: 'Clinical evaluations and coordinated pre-procedure counseling for upper GI endoscopy and colonoscopy to accurately detect gastrointestinal pathology.',
+    desc: 'Clinical evaluation, pre-procedure counseling, and external referral guidance for upper gastrointestinal (GI) endoscopy and colonoscopy (on-site endoscopy procedures are upcoming at Gastro Clinic 27).',
     link: '/services#endoscopy',
-    badge: 'Diagnostic',
+    badge: 'Upcoming On-Site',
   },
 ];
 
@@ -179,8 +179,8 @@ export default function DoctorPage() {
                       src="/images/dr-akash.webp"
                       alt="Dr. Akash - Consultant Gastroenterologist and Laparoscopic Surgeon at Gastro Clinic 27"
                       className="w-full h-full object-cover object-top"
-                      width="400"
-                      height="500"
+                      width="782"
+                      height="1024"
                       loading="lazy"
                       decoding="async"
                     />
@@ -242,11 +242,13 @@ export default function DoctorPage() {
                   Who Is Dr. Akash &amp; What Does He Treat?
                 </h2>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base mb-4">
-                  Dr. Akash is a Consultant Gastrointestinal and Advanced Laparoscopic Surgeon at Gastro Clinic 27, holding MBBS, MS (General Surgery), DNB, FMAS, FIAGES, and FALS qualifications and registered with the National Medical Commission (NMC). He evaluates and treats gallbladder stones, inguinal and abdominal hernias, appendicitis, piles (hemorrhoids), anal fissures, fistulas, IBS, colitis, and liver or pancreatic disorders across{' '}
-                  <Link to="/clinics" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">5 clinics in the Shahjahanpur region</Link>.
+                  Dr. Akash is a Consultant Gastrointestinal and Advanced Laparoscopic Surgeon at Gastro Clinic 27 (serving Shahjahanpur since 2019 across{' '}
+                  <Link to="/clinics" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">5 clinics in the Shahjahanpur region</Link>
+                  ), holding MBBS, MS (General Surgery), DNB, FMAS, FIAGES, and FALS qualifications and registered with the National Medical Commission (NMC) alongside IMA membership. He evaluates both surgical conditions—such as gallbladder stones, inguinal and abdominal hernias, appendicitis, piles, anal fissures, and fistulas—and non-surgical digestive disorders including IBS, colitis, fatty liver, and pancreatic care.
                 </p>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base">
-                  Whether a patient needs dietary and medical management or keyhole laparoscopic surgery, treatment options are decided only after an in-person clinical evaluation. Explore our{' '}
+                  Whether a patient needs dietary and medical management or{' '}
+                  <Link to="/laparoscopic-surgery" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">keyhole laparoscopic surgery</Link>, treatment options are decided only after an in-person clinical evaluation (on-site GI endoscopy and colonoscopy services are upcoming). Explore our{' '}
                   <Link to="/services" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">gastroenterology and surgical services</Link>{' '}
                   or review common{' '}
                   <Link to="/contact" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">patient FAQs</Link>.
@@ -438,7 +440,13 @@ export default function DoctorPage() {
             ))}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="flex flex-wrap justify-center gap-6 mt-10">
+            <Link
+              to="/laparoscopic-surgery"
+              className="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 font-semibold text-sm hover:underline"
+            >
+              Read our Laparoscopic Surgery Guide <ArrowRight className="w-4 h-4" />
+            </Link>
             <Link
               to="/services"
               className="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 font-semibold text-sm hover:underline"
